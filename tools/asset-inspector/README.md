@@ -13,9 +13,8 @@ Aktuell unterstützt:
 - Hinweise zu großen Texturen und möglicher Atlas-Nutzung
 - JSON-Syntaxprüfung
 - Erkennung typischer `frames`-Strukturen in Atlas-JSON
+- mehrere Dateien auswählen, Batch-Ergebnis und Einzelheiten untersuchen
+- GLB und eingebettete glTF in 3D prüfen; externe Begleitdateien werden erkannt
+- Report als JSON exportieren
 
-Geplant:
-- detailliertere Atlas-Validierung
-- Batch-Prüfung mehrerer Assets
-- Farbraum-/Metadatenanalyse soweit browserseitig zuverlässig möglich
-- 3D-Asset-Prüfung für GLB/glTF und weitere Formate
+Der technische Report ist keine fachliche Freigabe. [Prüfstand nach Werkzeug](../../docs/TOOL_CHECKLIST.md)

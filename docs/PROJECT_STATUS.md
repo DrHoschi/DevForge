@@ -1,13 +1,31 @@
-# DevForge – Project Status
+# DevForge – Projektstand
 
-Stand: 2026-10-14
+Stand: 16.12.2026 · [DrHoschi/DevForge](https://github.com/DrHoschi/DevForge) · Standardbranch `main`
 
-## Repository
-- Repository: `DrHoschi/DevForge`
-- Default Branch: `main`
-- Texture Lab Scope Baseline: `d270bb80834eb285de776733dffedab3d28efb8c`
-- Texture Lab Product Priority / Minimal V1 Scope: `PASS / FROZEN`
-- Texture Lab Minimal V1 Implementation Baseline: `203b6c3ab9697d5f9243fde2af0d315227f55f7b`
+**Aktiv: Texture Creator · Gate 1 – Planung und iPhone-Entwurf zur gemeinsamen Durchsicht.** Es gibt noch keinen Creator im Hub und keinen Gerätetest für den Creator. Der [Gate-1-Plan](TEXTURE_CREATOR_GATE_1.md) beschreibt den Vorschlag. Das Gate ist offen.
+
+- Geprüfte Produktbasis: [`87d56d7c02c672bf9d008bc0c03ddc6b2f56d006`](https://github.com/DrHoschi/DevForge/commit/87d56d7c02c672bf9d008bc0c03ddc6b2f56d006).
+- Doku-Arbeitsbranch: `docs/texture-creator-gate-1` auf dieser Basis. Keine Änderungen an Produktcode, Workflows oder Zielprojekten.
+- [Roadmap](ROADMAP.md) · [Funktionen und Bedienwege je Werkzeug](TOOL_CHECKLIST.md) · [Tests und Auslieferung](TEST_DEPLOY.md).
+
+## Texture Lab – Integration abgeglichen
+
+`main` und `feature/texture-lab-minimal-v1` zeigten beim Abgleich auf **denselben Commit** `87d56d7c02c672bf9d008bc0c03ddc6b2f56d006`. Damit ist der erweiterte Tester in `main` enthalten. Die früher genannte Implementierungsbasis `203b6c3` ist historisch. Ein weiterer Merge dieses Feature-Standes entfällt.
+
+| Block | Produktcommit | Ergebnis und Beleg |
+| --- | --- | --- |
+| [Minimal V1](TEXTURE_LAB_PRODUCT_PRIORITY_MINIMAL_V1_SCOPE.md) | `200b769c3b4fff5f236dee4ca791a2f5867a40c0` | [PASS / FROZEN](TEXTURE_LAB_MINIMAL_V1_COMPLETION_EVIDENCE_FREEZE.md) |
+| [Multi Map Preview](TEXTURE_LAB_MULTI_MAP_PREVIEW_SCOPE.md) | `060793be662a9fa33e0fb6508c855226b52b1c89` | [Statische Prüfung](TEXTURE_LAB_MULTI_MAP_PREVIEW_IMPLEMENTATION_VERIFICATION.md), im erweiterten Freeze enthalten |
+| Materialregler, Slot-Bedienung, Icon | `be9534c62cc48c21e664aed84b0476e590364d16` | [PASS WITH EVIDENCE LIMITATIONS / FROZEN](TEXTURE_LAB_MATERIAL_CONTROLS_SLOT_CLEANUP_ICON_VERIFICATION.md) |
+
+Der Nutzer bestätigte auf iPhone Safari alle fünf Slots, Vorschau, Entfernen, Aktivieren/Deaktivieren, Regler und Fläche/Würfel/Kugel. Die im damaligen Test ausgelieferte SHA wurde nicht unabhängig ermittelt. Es gibt keine gesonderte neue Reset-, Format-, iPad- oder Desktop-Regression für die Erweiterung. Die erfolgreichen [Pages-Läufe](TEST_DEPLOY.md) ändern diese Grenzen nicht. Der Hub zeigt weiter `AVAILABLE / TESTBUILD`.
+
+## Hub und Werkzeuge
+
+[main.js](../main.js) enthält 13 Einträge: acht interne Werkzeuge, zwei externe Produkte, einen historischen Prototyp, einen Verweis auf Sprite Lab und einen Platzhalter. Texture Lab zählt zu den acht Werkzeugen. Die [Checkliste](TOOL_CHECKLIST.md) ordnet Bedienwege und Belege zu.
+
+- **Sprite Lab:** [Asset-Persistenz](ASSET_CONTRACT_PERSISTENCE_COMPLETION_EVIDENCE_FREEZE.md) (`d7101a582d3b8fa9ef9d7bc0cf3feeefb5f7cc31`) bleibt `PASS WITH DEVICE LIMITATION / FROZEN`. Vollständiger iPad-Durchlauf offen; die leere Anzeige des Dateifelds nach dem Laden ist als nicht blockierend dokumentiert. [Marker/Sockets](SPRITE_LAB_MARKER_SOCKETS_COMPLETION_EVIDENCE_FREEZE.md), [Verschieben](SPRITE_LAB_MARKER_SOCKETS_WORKSPACE_INTERACTION_COMPLETION_EVIDENCE_FREEZE.md) und [Undo/Redo](SPRITE_LAB_MARKER_SOCKETS_HISTORY_UNDO_REDO_COMPLETION_EVIDENCE_FREEZE.md) sind eigene abgeschlossene Blöcke.
+- **Animation Tester:** [DevForge Asset V1 lesen](ANIMATION_TESTER_DEVFORGE_ASSET_V1_INTAKE_COMPLETION_EVIDENCE_FREEZE.md) (`93a419b4f7ab2280a71300e9b851ded9b9b7f5f6`) ist eingefroren. Der iPhone-Test belegt die Übergabe aus Sprite Lab. Für den älteren Manifestpfad liegt in diesem Gate nur eine statische Prüfung vor.
 
 ## Frozen Core Foundations
 - DF-04A–F: `PASS / FROZEN`
@@ -16,147 +34,13 @@ Stand: 2026-10-14
 - DF-06: `PASS / 0 BLOCKER / FROZEN` — `a33a48e07b1e88c8c4a57f3e4418eed16e22d0ec`
 - DF-07: `PASS / 0 BLOCKER / FROZEN` — `81e9fc42cf00a04e3f7fd89271b50f9ec44a1a3e`
 - DF-08: `PASS / 0 BLOCKER / FROZEN` — `2c08b275f999f7467d5eb62a17515f39283b1f25`
-- DF-09: `DEFINED / IMPLEMENTATION SCOPE RECONCILED / NOT IMPLEMENTED`
 
-Authority boundaries bleiben unverändert: DF-05 Eligibility/Manifest, DF-06 Target Project Profile, DF-07 Approval, DF-08 lokale Payload-Auswahl und Payload-/Identity-Binding. DF-09 ist ausschließlich als Fingerprint-Nachweis definiert.
+## DF-09 – Testbuild vorhanden, Abnahme offen
 
-## Integrierter Hub-/Presentation-Stand
-Auf dem reconcilierten `main` sind folgende späteren Blöcke zusätzlich abgeschlossen und eingefroren:
+Der [Contract](DF-09_SOURCE_ASSET_PAYLOAD_FINGERPRINT_FOUNDATION_CONTRACT.md) dokumentiert den damaligen **Definitionsstand**. Auf der geprüften Basis gibt es bereits [die SHA-256-Bedienung](../tools/asset-handoff/index.html) und [Berechnung, Fingerprint Record und Gültigkeitsprüfung](../tools/asset-handoff/app.js). Die Änderungen an [Bedienung](https://github.com/DrHoschi/DevForge/commit/4488f8d5c179bd241805d6f34e927649ce1693a1) und [Logik](https://github.com/DrHoschi/DevForge/commit/c95d12bca6939ba6ab8394f1d72cf8390d742f62) belegen den Testbuild, keine gesonderte Abnahme oder einen Freeze für DF-09.
 
-- Main Consolidation — `PASS / FROZEN`
-- Visual Direction — `PASS / 0 BLOCKER / FROZEN`
-- Hero Branding — `PASS / 0 BLOCKER / FROZEN`
-- Amboss Header — `PASS / 0 BLOCKER / FROZEN`
-- Category Cards — `PASS / 0 BLOCKER / FROZEN`
-- Category Identity Icons — `PASS / 0 BLOCKER / FROZEN`
-- Hub Authority Metadata — `PASS / 0 BLOCKER / FROZEN`
-- Tool Identity Icons — `PASS / 0 BLOCKER / FROZEN`
-- Industry Tools — `PASS / 0 BLOCKER / FROZEN`
-
-Der Hub umfasst auf diesem Testbuild-Branch aktuell 13 Registry-Einträge. Industry enthält genau:
-- `virtual-baustellenplaner` → Virtual Baustellenplaner
-- `cybermotion-3d` → CyberMotion 3D Web Designer
-
-Beide sind `EXTERNAL PRODUCT` und behalten ihre jeweilige externe Produkt-Authority. Die finalen Launch-Ziele führen direkt zu den produktiven Web-Anwendungen.
-
-Industry Completion-/Evidence-/Freeze:
-`docs/DEVFORGE_INDUSTRY_TOOLS_COMPLETION_EVIDENCE_FREEZE.md`
-
-## Sprite Lab
-Asset Contract / Persistence:
-`PASS WITH DEVICE LIMITATION / FROZEN`
-
-Frozen Product Commit:
-`d7101a582d3b8fa9ef9d7bc0cf3feeefb5f7cc31`
-
-Completion-/Evidence:
-`docs/ASSET_CONTRACT_PERSISTENCE_COMPLETION_EVIDENCE_FREEZE.md`
-
-Verifiziert sind Asset Save/Load, Spatial-Persistenz, stable-ID Frame Binding, History-Session-Reset und Legacy-Atlas-Regression. Nicht Teil dieses Freeze sind Marker/Sockets, Layer/Z-Order, Rig/Skeleton, GLB/LOD/Collision und weitere spätere Capabilities.
-
-Dokumentierte Limitationen:
-- iPad Full-Persistence-Roundtrip nicht separat ausgeführt;
-- nativer Dateiinput zeigt nach erfolgreichem Load wieder „Keine Datei ausgewählt“ — `KNOWN UI ISSUE / NON-BLOCKING`.
-
-## DF-09 – Source Asset Payload Fingerprint Foundation
-Status:
-`DEFINED / IMPLEMENTATION SCOPE RECONCILED / NOT IMPLEMENTED`
-
-Definition baseline / Frozen DF-08 Product Commit:
-`2c08b275f999f7467d5eb62a17515f39283b1f25`
-
-Contract:
-`docs/DF-09_SOURCE_ASSET_PAYLOAD_FINGERPRINT_FOUNDATION_CONTRACT.md`
-
-Reconciled maximaler TESTBUILD-1-Produktscope:
-- `tools/asset-handoff/index.html`
-- `tools/asset-handoff/app.js`
-
-Der Block ergänzt ausschließlich SHA-256 des bereits gebundenen lokalen Payloads, einen minimalen Fingerprint Record sowie die definierte Validity-/Invalidation-Logik. Keine neue Tool-Oberfläche, keine neue Hub-Tür und keine Änderung der DF-05–08-Semantik.
-
-DF-09 bleibt ein vollständig definierter Core-Capability-Kandidat, ist aber aktuell nicht als höchste Produktpriorität ausgewählt.
-
-## Texture Lab – Minimal V1
-Status:
-`PASS / FROZEN`
-
-Scope-Dokument:
-`docs/TEXTURE_LAB_PRODUCT_PRIORITY_MINIMAL_V1_SCOPE.md`
-
-Scope Baseline:
-`d270bb80834eb285de776733dffedab3d28efb8c`
-
-Implementation Baseline:
-`203b6c3ab9697d5f9243fde2af0d315227f55f7b`
-
-Frozen Product Commit:
-`200b769c3b4fff5f236dee4ca791a2f5867a40c0`
-
-Completion-/Evidence:
-`docs/TEXTURE_LAB_MINIMAL_V1_COMPLETION_EVIDENCE_FREEZE.md`
-
-Texture Lab Minimal V1 ist auf `feature/texture-lab-minimal-v1` als isolierter Texture Tester implementiert:
-
-- lokale PNG/JPG/WebP-Texturen laden;
-- Base-Color-/Diffuse-Wirkung auf Fläche, Würfel und Kugel prüfen;
-- Repeat, Scale, Rotation, Offset, Alpha und einfache Beleuchtung visuell bewerten;
-- keine KI-Generierung;
-- keine automatische Normal-/Roughness-/Metalness-/AO-Erzeugung;
-- keine Änderung an DF-05–DF-09;
-- keine Sprite-, Atlas-, Rig-, Skeleton- oder Animation-Authority.
-
-Ein späterer Texture Creator bleibt ausdrücklich ein separater Folgeblock.
-
-## Texture Lab – Multi Map Preview
-Status:
-`PASS WITH EVIDENCE LIMITATIONS / FROZEN`
-
-Scope-Dokument:
-`docs/TEXTURE_LAB_MULTI_MAP_PREVIEW_SCOPE.md`
-
-Implementation-/Verification-Dokument:
-`docs/TEXTURE_LAB_MULTI_MAP_PREVIEW_IMPLEMENTATION_VERIFICATION.md`
-
-Scope Authorization Baseline:
-`bc506a0b6ed155c617a23e7578eecc28390edfe2`
-
-Ziel ist ausschließlich die Preview vorhandener lokaler Material-Maps im bestehenden Texture Lab:
-
-- Base Color bleibt wie in Minimal V1;
-- zusätzliche Slots für Normal, Roughness, Metalness und AO;
-- lokale PNG/JPG/JPEG/WebP-Dateien pro Slot;
-- gemeinsames Material auf Fläche, Würfel und Kugel prüfen;
-- gemeinsame Transform-Parameter bleiben synchron, damit Maps ausgerichtet bleiben;
-- iPhone-Safari-Dateiauswahl und sichtbare Readouts bleiben Acceptance-relevant.
-
-Nicht Teil dieses Blocks sind Map-Erzeugung, Texture Creator / Map Generator, Export, Download, Handoff, Projekt-Persistenz, dediziertes Icon, GLB-Import oder DF-05–DF-09-Änderungen.
-
-Multi Map Preview ist über Nutzer-Evidence auf iPhone Safari funktional verifiziert und im erweiterten V1-Freeze enthalten. Main-Integration bleibt separat.
-
-Implementation Commit:
-`060793be662a9fa33e0fb6508c855226b52b1c89`
-
-Statisch verifiziert sind zusätzliche Slots für Normal, Roughness, Metalness und AO, Map-Zuweisung auf `MeshStandardMaterial`, synchronisierte Texture-Transforms, iOS-Dateiendungsfallback, sichtbare Slot-Readouts und unveränderte Non-Goals ohne Generator, Export oder Handoff.
-
-## Tatsächlich offene Bereiche
-- DF-09 Implementation ist noch nicht begonnen.
-- Sprite-Lab-Folgefähigkeiten wie Marker/Sockets, Layer/Z-Order und Rig/Skeleton bleiben separate spätere Blöcke.
-- Dokumentierte non-blocking UI-/Visual-Polish-Punkte bleiben optional.
-- Repository-Transfer, Runtime-Handoff, persistente Libraries, Batch, Signaturen/PKI und Formatkonvertierung bleiben spätere Core-Grenzen.
-
-## Aktueller Gate-Status
-`TEXTURE LAB V1 – TEXTURE TESTER – PASS WITH EVIDENCE LIMITATIONS / FROZEN`
-
-Arbeitsbranch: `feature/texture-lab-minimal-v1`.
-Frozen Product Commit: `be9534c62cc48c21e664aed84b0476e590364d16`.
-
-Completion-/Evidence-/Freeze:
-`docs/TEXTURE_LAB_MATERIAL_CONTROLS_SLOT_CLEANUP_ICON_VERIFICATION.md`
-
-Der Nutzer bestätigte auf iPhone Safari alle fünf Map-Slots, sichtbare Preview, Entfernen, Aktiv/Deaktiv, Materialregler und Fläche/Würfel/Kugel. Screenshots belegen geladene Slots und den texturierten Würfel mit Tool-Icon. Nachweisgrenzen: keine unabhängig ermittelte Pages-SHA, keine separate neue Reset-/Format-/iPad-/Desktop-Regression; Details im Evidence-Dokument. Keine weiteren Funktionen für diesen Freeze erforderlich.
-
-Der erweiterte V1-Stand ergänzt den historischen Base-Color-Minimal-V1-Freeze. Texture Creator / Map Generator bleibt separat. Main ist weiterhin `203b6c3ab9697d5f9243fde2af0d315227f55f7b`; keine Integration in diesem Gate.
+DF-05 entscheidet über Manifest und Voraussetzungen, DF-06 über das Zielprofil, DF-07 über die Freigabe und DF-08 über die lokale Payload-Bindung. Ein Fingerprint belegt keine Freigabe und löst keine Übertragung aus.
 
 ## Nächster zulässiger Schritt
 
-Ausschließlich **Texture Lab V1 – main Integration Reconciliation**, read-only: den vollständigen Freeze-Stand auf `feature/texture-lab-minimal-v1` mit dem dann aktuellen `main` vergleichen. Keine Main-Integration in diesem Gate; eine Integration bleibt separat zu autorisieren.
+**Den ersten iPhone-Entwurf gemeinsam prüfen.** Die offenen Entscheidungen stehen im [Gate-1-Plan](TEXTURE_CREATOR_GATE_1.md). Rückmeldung dort festhalten und den Entwurf bei Bedarf überarbeiten. Erst nach Freigabe den ersten kleinen Implementierungsblock auf dann geprüfter Basis abgrenzen. Kein automatischer Start von Umsetzung, Deployment, Freeze oder Integration.

@@ -1,19 +1,7 @@
 # Animation Tester
 
-Status: einsatzbereit (Standalone V1)
+`AVAILABLE / REVIEW` · Lokale Einzelbilder, eine Manifest-URL oder ein DevForge Asset aus dem [Sprite Lab](../sprite-lab/README.md) laden. Frames abspielen oder einzeln durchgehen. FPS, Zoom, Loop, Onion Skin, Anchor und Bounding Box helfen, Sprünge zu erkennen.
 
-Zweck: Sprite-Animationen und Atlas-Frames projektunabhängig direkt im Browser testen.
+Der Import von `devforge-asset-v1` verwendet den eingebetteten Atlas, stabile Frame-IDs, Anchor und Scale. Der Tester schreibt nicht ins Asset zurück. Der [V1-Nachweis](../../docs/ANIMATION_TESTER_DEVFORGE_ASSET_V1_INTAKE_COMPLETION_EVIDENCE_FREEZE.md) umfasst den iPhone-Test des Asset-Imports; die ältere Manifest-Route wurde dort statisch geprüft.
 
-Funktionen:
-- PNG/Sprite-Sheet laden
-- Atlas-JSON laden
-- Frames nach Namen filtern und Sequenzen testen
-- FPS, Loop und Ping-Pong
-- Zoom
-- Bewegungswege: Linie, Kreis, Rechteck
-- Bewegungsgeschwindigkeit
-- Richtungswahl N/NE/E/SE/S/SW/W/NW bzw. Auto
-- Debug-Overlays: Grid, Bounding Box, Pivot/Anchor, Fußlinie, Trail
-- Pixel- oder geglättete Darstellung
-
-Das Tool hat keine Abhängigkeit zu `window.Assets`, Phaser oder der Siedler-Runtime. Der frühere SpriteTest im Repository `DrHoschi/siedler-mini` bleibt unverändert und dient nur als funktionale Referenz.
+[Projektstand](../../docs/PROJECT_STATUS.md)

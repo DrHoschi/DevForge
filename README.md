@@ -2,12 +2,17 @@
 
 DevForge ist die zentrale webbasierte Entwickler-Toolbox für unterschiedliche Spiele- und Softwareprojekte. Das Werkzeug ist projektübergreifend gedacht und soll Assets, Prompts, Referenzen, Animationen, Reviews, Texturen und spätere Übergaben strukturiert vorbereiten.
 
+[Projektstand](docs/PROJECT_STATUS.md) · [Roadmap](docs/ROADMAP.md) · [Werkzeuge und Prüfstand](docs/TOOL_CHECKLIST.md) · [Tests und Deployments](docs/TEST_DEPLOY.md)
+
+**Zur Durchsicht:** [Texture Creator – Gate 1](docs/TEXTURE_CREATOR_GATE_1.md). Der geplante Map Generator erzeugt Height und Normal. Texture Lab bleibt der 3D-Tester.
+
 ## Tool Hub – Authority-Stand
 `DF-HUB-01 – PASS / 0 BLOCKER / FROZEN`
 
 Der Hub wurde durch DF-05 außerhalb des eingefrorenen HUB-01-Blocks um `Controlled Asset Handoff` ergänzt. Bestehende HUB-01-Capabilities bleiben unverändert.
 
-## Module
+## Module im Hub
+- Virtual Baustellenplaner und CyberMotion 3D Web Designer – `EXTERNAL PRODUCT`, Kategorie Industry
 - Animated 3D Reference Viewer – `FROZEN / PRODUCTIVE` für die belegten DF-02F.1–F.5-Capabilities
 - Prompt Builder – `AVAILABLE`, Rolle `GENERATION / HANDOFF`
 - Source / Result Compare View – `FROZEN / PRODUCTIVE`, Rolle `REVIEW`, autoritativ DF-04F
@@ -18,7 +23,7 @@ Der Hub wurde durch DF-05 außerhalb des eingefrorenen HUB-01-Blocks um `Control
 - Asset Inspector – `AVAILABLE`, Rolle `TECHNICAL ASSET`
 - Texture Lab – `V1 TEXTURE TESTER / FROZEN WITH EVIDENCE LIMITATIONS`, Rolle `MATERIAL / TEXTURE REVIEW`
 - Parameter Playground – `PREPARED / NOT IMPLEMENTED`
-- Controlled Asset Handoff – DF-05, DF-06, DF-07 und DF-08 `FROZEN / PRODUCTIVE`; DF-09 ist `DEFINED / NOT IMPLEMENTED`
+- Controlled Asset Handoff – DF-05, DF-06, DF-07 und DF-08 `FROZEN / PRODUCTIVE`; DF-09 als Testbuild vorhanden, Abnahme offen
 
 ## Aktueller Character-Workflow
 Der Character-Animationsworkflow wird anhand von `siedler-mini` / Carrier / WALK entwickelt.
@@ -76,7 +81,7 @@ Ein lokaler Source-Payload wird ausdrücklich gewählt und an die aktuell deklar
 Der Frozen Stand enthält weiterhin keinen verpflichtenden Content-Hash/Fingerprint und führt keine Repository-/Datei-/Runtime-Übertragung aus.
 
 ## DF-09 – Source Asset Payload Fingerprint Foundation
-Status: `DEFINED / NOT IMPLEMENTED`
+Status: `TESTBUILD 1 / ABNAHME OFFEN`. Siehe [Projektstand](docs/PROJECT_STATUS.md) zum Unterschied zwischen Definition und Code.
 
 Definition baseline / Frozen DF-08 Product Commit: `2c08b275f999f7467d5eb62a17515f39283b1f25`
 
@@ -91,7 +96,7 @@ Der Fingerprint ersetzt weder `assetId`, `sourceReference` oder `sourceVersion` 
 
 DF-09 autorisiert noch keine Repository-/Datei-/Runtime-Übertragung, keine Persistenz, keine Signaturen, keine semantische Inhaltsanalyse und keine Änderung der eingefrorenen DF-05/06/07/08-Semantik.
 
-## Texture Lab – Minimal V1
+## Texture Lab – historische Minimalversion
 Status: `PASS / FROZEN`
 
 Verbindlicher Scope:
@@ -107,12 +112,9 @@ Texture Lab Minimal V1 ist ein Texture Tester für lokale Bild-/Texturquellen:
 - keine Änderung an DF-05–DF-09;
 - keine Sprite-, Atlas-, Rig-, Skeleton- oder Animation-Authority.
 
-Ein späterer Texture Creator bleibt ein separater Folgeblock.
+## Texture Lab – erweiterte V1
 
-## Aktueller Stand
-DF-08 ist `PASS / 0 BLOCKER / FROZEN`. DF-09 ist definiert, aber nicht implementiert. Texture Lab Minimal V1 ist auf `feature/texture-lab-minimal-v1` mit Frozen Product Commit `200b769c3b4fff5f236dee4ca791a2f5867a40c0` als `PASS / FROZEN` dokumentiert.
-
-Der erweiterte Texture-Lab-V1-Tester (Multi Map Preview, Material Controls, Slot Cleanup und eigenes Icon) ist auf demselben Feature-Branch mit Frozen Product Commit `be9534c62cc48c21e664aed84b0476e590364d16` eingefroren. Nutzer-Evidence auf iPhone Safari und Nachweisgrenzen: `docs/TEXTURE_LAB_MATERIAL_CONTROLS_SLOT_CLEANUP_ICON_VERIFICATION.md`. Keine Main-Integration erfolgt.
+Der [Tester](tools/texture-lab/README.md) ist in `main` enthalten. Er prüft Base Color, Normal, Roughness, Metalness und AO auf Fläche, Würfel und Kugel. [Produkt-Freeze und iPhone-Nachweis](docs/TEXTURE_LAB_MATERIAL_CONTROLS_SLOT_CLEANUP_ICON_VERIFICATION.md) gelten mit den dort genannten Einschränkungen. Height hat keinen Slot.
 
 ## Siedler-Mini
 Repository: `DrHoschi/siedler-mini`
@@ -134,7 +136,3 @@ DF-09 und Texture Lab verändern dieses Repository nicht.
 
 ## Projektprinzip
 DevForge wird nicht als große theoretische All-in-one-Anwendung vorgebaut. Neue Funktionen entstehen in kleinen nachprüfbaren Blöcken aus realen Produktionsproblemen. Ein bestätigter Contract wird nicht nebenbei wieder geöffnet.
-
-## Nächster zulässiger Schritt
-
-Ausschließlich **Texture Lab V1 – main Integration Reconciliation**, read-only: den vollständigen Freeze-Stand auf `feature/texture-lab-minimal-v1` mit dem dann aktuellen `main` vergleichen. Keine Main-Integration in diesem Gate; eine Integration bleibt separat zu autorisieren.

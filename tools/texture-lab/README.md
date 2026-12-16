@@ -2,9 +2,9 @@
 
 Status: `V1 TEXTURE TESTER / PASS WITH EVIDENCE LIMITATIONS / FROZEN`
 
-Texture Lab Minimal V1 ist ein lokaler Texture Tester für DevForge. Er dient dazu, normale Bild-/Texturquellen schnell im Browser zu prüfen, bevor daraus spätere Material- oder Pipeline-Schritte entstehen.
+Die erweiterte V1 ist auf `main` enthalten. Sie prüft Base Color, Normal, Roughness, Metalness und AO auf einem gemeinsamen Material. Height ist kein Eingabeslot. Der [geplante Texture Creator](../../docs/TEXTURE_CREATOR_GATE_1.md) ist das separate Werkzeug zum Ableiten von Bildern.
 
-## V1 Capability
+## Historische Basis – Minimal V1
 
 - lokale PNG-, JPG- und WebP-Dateien laden;
 - Base-Color-/Diffuse-Textur auf Fläche, Würfel und Kugel anzeigen;
@@ -103,8 +103,8 @@ Nutzer bestätigt: alle fünf Maps laden, Preview sichtbar, Maps entfernen, Slot
 
 Vollständige Evidence einschließlich nicht separat bestätigter Reset-/Format-Regression und weiterer Device-Grenzen: `docs/TEXTURE_LAB_MATERIAL_CONTROLS_SLOT_CLEANUP_ICON_VERIFICATION.md`.
 
-Der ursprüngliche Base-Color-Minimal-V1-Freeze oben bleibt historische Grundlage. Das Icon ist im nachfolgenden Material-Controls-Block ergänzt worden. Main-Integration bleibt separat.
+Der ursprüngliche Base-Color-Minimal-V1-Freeze oben bleibt historische Grundlage. Das Icon ist im nachfolgenden Material-Controls-Block ergänzt worden.
 
-## Nächster zulässiger Schritt
+## Integration und Auslieferung
 
-Ausschließlich **Texture Lab V1 – main Integration Reconciliation**, read-only: den vollständigen Freeze-Stand auf `feature/texture-lab-minimal-v1` mit dem dann aktuellen `main` vergleichen. Keine Main-Integration in diesem Gate; eine Integration bleibt separat zu autorisieren.
+`main` und `feature/texture-lab-minimal-v1` zeigten beim Abgleich auf `87d56d7c02c672bf9d008bc0c03ddc6b2f56d006`. Der Produkt-Freeze bleibt `be9534c`. [Projektstand](../../docs/PROJECT_STATUS.md) und [Pages-Nachweise](../../docs/TEST_DEPLOY.md) unterscheiden Integration, veröffentlichte Builds und Gerätetest.
