@@ -16,6 +16,10 @@ Ein Foto zeigt auch Licht, Schatten und Farbe. Helligkeit liefert einen bearbeit
 
 Der erste Entwurf zeigt **Height mit geladenem Bild**. An dieser Stelle muss man beim Ziehen eines Reglers die Wirkung sehen und zwischen heller und dunkler Maserung unterscheiden können.
 
+[<img src="design/texture-creator-iphone-01.png" width="360" alt="Texture Creator: Eiche im Vergleich mit Height, darunter Kontrast, Glättung, Umkehr und die vier Schritte">](design/texture-creator-iphone-01.png)
+
+*Statischer Gestaltungsentwurf. Die Maserung illustriert den Vergleich. Sie ist kein berechneter Map-Nachweis. Die Werte +25 und 2 px sind Beispiele, keine festgelegten Standardwerte.*
+
 - **Kopf:** Relief-Gravur, „Texture Creator“, kleiner „Map Generator“. Dateiname und orientierte Pixelgröße bleiben sichtbar, z. B. `Eiche.jpg · 2048 × 2048 px`.
 - **Vorschau:** Beim Vergleich links das farbige Original, rechts dieselbe Stelle als Height. Ein verschiebbarer Trenner mit Griff zeigt mehr von einer Seite. Einzelbild, Vergleich und Kacheln sind Ansichten desselben Ergebnisses. Die 3×3-Ansicht verändert keine Pixel.
 - **Unten am Daumen:** Nur die Regler des aktiven Schritts. Zahlenwert neben dem Regler, „Zurücksetzen“ nur für diese Map. Primäraktion „Weiter zu Normal“. Die Vorschau bleibt beim Verstellen im Blick.
