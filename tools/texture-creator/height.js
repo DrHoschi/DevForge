@@ -1,125 +1,199 @@
 'use strict';
 
-const heightEditor = (() => {
+const mapEditor = (() => {
   const byId = id => document.getElementById(id);
   const main = document.querySelector('main');
   const sourceTab = byId('sourceTab');
-  const heightTab = byId('heightTab');
-  const go = byId('goHeight');
   const drawer = byId('drawer');
   const handle = byId('drawerHandle');
-  const controls = byId('heightControls');
+  const toggle = byId('toggleOriginal');
+  const retry = byId('retryMap');
   const contrast = byId('contrast');
   const smoothing = byId('smoothing');
   const invert = byId('invert');
-  const status = byId('heightStatus');
-  const toggle = byId('toggleOriginal');
-  const retry = byId('retryHeight');
-  const canvas = document.createElement('canvas');
-  canvas.id = 'heightCanvas';
-  canvas.setAttribute('aria-label', 'Height Map – geschätzte Höhen');
+  const strength = byId('strength');
+  const detail = byId('detail');
+  const flipGreen = byId('flipGreen');
 
+  function createMap(name, label) {
+    const key = name.toLowerCase();
+    const canvas = document.createElement('canvas');
+    canvas.id = key + 'Canvas';
+    canvas.setAttribute('aria-label', label);
+    return {
+      name, label, canvas, status: byId(key + 'Status'),
+      tab: byId(key + 'Tab'), go: byId('go' + name),
+      controls: byId(key + 'Controls'), help: byId(key + 'Help'),
+      reset: byId('reset' + name), position: 'half',
+      revision: 0, ready: false, visible: false
+    };
+  }
+
+  const height = createMap('Height', 'Height · Schätzung');
+  const normal = createMap('Normal', 'Normal Map');
+  const maps = [height, normal];
   let original = null;
-  let worker = null;
-  let request = 0;
-  let running = false;
-  let ready = false;
+  let active = null;
   let showOriginal = false;
+  let worker = null;
+  let job = null;
+  let sequence = 0;
   let animation = 0;
   let watchdog = 0;
 
   function displayImage() {
-    const editing = !drawer.hidden;
-    const isSource = !editing || showOriginal;
-    if (original) original.hidden = !isSource;
-    canvas.hidden = isSource || !ready;
-    const name = isSource ? 'Original' : 'Height · Schätzung';
-    byId('imageLabel').textContent = name;
-    byId('viewer').setAttribute('aria-label', name + ' in Großansicht');
-    byId('enlarge').setAttribute('aria-label', name + ' vergrößern');
-    byId('enlarge').hidden = !isSource && !ready;
+    const source = !active || showOriginal;
+    if (original) original.hidden = !source;
+    for (const map of maps) {
+      map.canvas.hidden = source || active !== map || !map.visible;
+      map.status.hidden = active !== map;
+    }
+    const label = source ? 'Original' : active.label;
+    byId('imageLabel').textContent = label;
+    byId('viewer').setAttribute('aria-label', label + ' in Großansicht');
+    byId('enlarge').setAttribute('aria-label', label + ' vergrößern');
+    byId('enlarge').hidden = !source && !active.visible;
     toggle.setAttribute('aria-pressed', String(showOriginal));
-    toggle.querySelector('span').textContent = showOriginal ? 'Height' : 'Original';
+    toggle.querySelector('span').textContent = showOriginal ? active.name : 'Original';
+    retry.hidden = active?.status.dataset.kind !== 'error';
   }
 
-  function edit(active) {
-    main.classList.toggle('editing', active);
-    byId('actions').hidden = active;
-    byId('heightTools').hidden = !active;
-    drawer.hidden = !active;
-    (active ? sourceTab : heightTab).removeAttribute('aria-current');
-    (active ? heightTab : sourceTab).setAttribute('aria-current', 'step');
+  function setDrawer(position) {
+    active.position = drawer.dataset.state = position;
+    const collapsed = position === 'collapsed';
+    for (const map of maps) {
+      map.controls.hidden = map.reset.hidden = map !== active || collapsed;
+      map.help.hidden = position !== 'full' || map !== active;
+    }
+    byId('mapName').textContent = active.name;
+    drawer.setAttribute('aria-label', active.name + ' bearbeiten');
+    handle.setAttribute('aria-controls', active.controls.id);
+    handle.setAttribute('aria-expanded', String(!collapsed));
+    const action = { collapsed: 'öffnen', half: 'ganz öffnen', full: 'einklappen' };
+    handle.setAttribute('aria-label', active.name + '-Einstellungen ' + action[position]);
+    active.controls.scrollTop = 0;
+  }
+
+  function edit(map) {
+    active = map;
+    main.classList.toggle('editing', !!map);
+    byId('actions').hidden = !!map;
+    byId('mapTools').hidden = drawer.hidden = !map;
+    for (const tab of [sourceTab, height.tab, normal.tab]) tab.removeAttribute('aria-current');
+    (map ? map.tab : sourceTab).setAttribute('aria-current', 'step');
+    if (map) setDrawer(map.position);
     showOriginal = false;
     displayImage();
     main.scrollTop = 0;
-    if (active && !worker && !running) schedule();
+    if (map && !map.ready) schedule();
+  }
+
+  function setStatus(map, kind, message) {
+    map.status.dataset.kind = kind;
+    map.status.textContent = message;
+  }
+
+  function invalidate(map) {
+    map.ready = false;
+    map.revision = ++sequence;
+    if (map === height) {
+      normal.tab.disabled = normal.go.disabled = true;
+      normal.visible = false;
+      invalidate(normal);
+      setStatus(normal, 'pending', '');
+    }
   }
 
   function stop() {
     cancelAnimationFrame(animation);
     clearTimeout(watchdog);
     worker?.terminate();
-    worker = null;
-    ready = running = false;
-    canvas.width = canvas.height = 0;
+    worker = job = null;
+    animation = 0;
+    invalidate(height);
+    for (const map of maps) {
+      map.visible = false;
+      map.canvas.width = map.canvas.height = 0;
+    }
   }
 
   function fail() {
+    const failed = job?.map || active || height;
     stop();
-    status.dataset.kind = 'error';
-    status.textContent = 'Height konnte nicht berechnet werden. Versuche ein kleineres Bild.';
-    retry.hidden = false;
+    setStatus(height, 'error', 'Height konnte nicht berechnet werden. Versuche ein kleineres Bild.');
+    if (failed === normal || active === normal) {
+      setStatus(normal, 'error', 'Normal Map konnte nicht berechnet werden.');
+    }
     displayImage();
   }
 
   function receive({ data, target }) {
-    if (target !== worker) return;
+    if (target !== worker || !job) return;
     clearTimeout(watchdog);
-    running = false;
-    if (data.type === 'error') return fail();
-    // Während des Rechnens geänderte Werte zusammenfassen. Kein Zwischenbild ausgeben.
-    if (data.id !== request) return start();
+    const { map, id } = job;
+    job = null;
+    // Eine Regleränderung kann beide Ergebnisse überholen, auch bei einem Tabwechsel.
+    if (id !== map.revision) return schedule();
+    if (data.type === 'error' || data.id !== id ||
+        (map === normal && data.heightId !== height.revision)) return fail();
     try {
+      const canvas = map.canvas;
+      if (canvas.width !== data.width) canvas.width = data.width;
+      if (canvas.height !== data.height) canvas.height = data.height;
       const image = new ImageData(new Uint8ClampedArray(data.pixels), data.width, data.height);
       canvas.getContext('2d').putImageData(image, 0, 0);
-      ready = true;
-      status.dataset.kind = 'ready';
+      map.ready = map.visible = true;
+      if (map === height) normal.tab.disabled = normal.go.disabled = false;
       const scaled = original.naturalWidth !== canvas.width || original.naturalHeight !== canvas.height;
-      status.textContent = scaled
-        ? 'Vorschau: ' + canvas.width + ' × ' + canvas.height + ' px'
-        : 'Hell = hoch · Dunkel = tief';
+      const hint = map === height ? 'Hell = hoch · Dunkel = tief' : 'Aus aktueller Height';
+      setStatus(map, 'ready', scaled ? 'Vorschau: ' + canvas.width + ' × ' + canvas.height + ' px' : hint);
       displayImage();
+      if (active === normal && !normal.ready) schedule();
     } catch {
       fail();
     }
   }
 
   function prepare() {
+    const canvas = height.canvas;
     // Die native Dekodierung liefert bereits die orientierten Maße. Nur die Vorschau
     // verkleinern; nicht die Quelle oder spätere Ausgaben.
     const scale = Math.min(1, 2048 / Math.max(original.naturalWidth, original.naturalHeight));
     const width = canvas.width = Math.max(1, Math.round(original.naturalWidth * scale));
-    const height = canvas.height = Math.max(1, Math.round(original.naturalHeight * scale));
+    const rows = canvas.height = Math.max(1, Math.round(original.naturalHeight * scale));
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    ctx.drawImage(original, 0, 0, width, height);
-    const pixels = ctx.getImageData(0, 0, width, height).data.buffer;
-    ctx.clearRect(0, 0, width, height);
-    worker = new Worker('height-worker.js?v=tc-02');
+    ctx.drawImage(original, 0, 0, width, rows);
+    const pixels = ctx.getImageData(0, 0, width, rows).data.buffer;
+    ctx.clearRect(0, 0, width, rows);
+    worker = new Worker('height-worker.js?v=tc-03');
     worker.onmessage = receive;
     worker.onerror = worker.onmessageerror = event => {
       if (event.target === worker) fail();
     };
-    worker.postMessage({ type: 'source', width, height, pixels }, [pixels]);
+    worker.postMessage({ type: 'source', width, height: rows, pixels }, [pixels]);
   }
 
-  function start() {
-    running = true;
+  // Ein Auftrag im Worker, weitere Eingaben werden bis zum nächsten Bild gebündelt.
+  // Normal darf den Worker erst nach Bestätigung der aktuellen Height belegen.
+  function schedule() {
+    if (!active || active.ready) return;
+    setStatus(active, 'busy', active.name + ' wird berechnet …');
+    retry.hidden = true;
+    if (job || animation) return;
     animation = requestAnimationFrame(() => {
+      animation = 0;
+      if (!active || active.ready) return;
+      const map = height.ready ? normal : height;
+      const id = map.revision;
+      job = { map, id };
       try {
         if (!worker) prepare();
-        worker.postMessage({
-          type: 'render', id: request, contrast: contrast.valueAsNumber,
+        worker.postMessage(map === height ? {
+          type: 'render', id, contrast: contrast.valueAsNumber,
           smoothing: smoothing.valueAsNumber, invert: invert.checked
+        } : {
+          type: 'normal', id, heightId: height.revision, strength: strength.valueAsNumber,
+          detail: detail.valueAsNumber, flipGreen: flipGreen.checked
         });
         watchdog = setTimeout(fail, 15000);
       } catch {
@@ -128,45 +202,32 @@ const heightEditor = (() => {
     });
   }
 
-  function schedule() {
-    request++;
-    retry.hidden = true;
-    status.dataset.kind = 'busy';
-    status.textContent = 'Height wird berechnet …';
-    if (!running) start();
-  }
-
   function updateValues() {
     const n = contrast.valueAsNumber;
     byId('contrastValue').value = (n > 0 ? '+' : '') + n;
     byId('smoothingValue').value = smoothing.value + ' px';
-    smoothing.setAttribute('aria-valuetext', smoothing.value + ' Pixel');
-    for (const range of [contrast, smoothing]) {
+    byId('strengthValue').value = strength.valueAsNumber.toFixed(1).replace('.', ',');
+    byId('detailValue').value = detail.value + ' px';
+    byId('convention').textContent = flipGreen.checked ? 'DirectX · −Y' : 'OpenGL · +Y';
+    for (const range of [contrast, smoothing, strength, detail]) {
       range.style.setProperty('--level', (range.valueAsNumber - range.min) / (range.max - range.min) * 100 + '%');
+      range.setAttribute('aria-valuetext', byId(range.id + 'Value').value);
     }
   }
 
-  function changed() {
+  function changed(map) {
+    invalidate(map);
     showOriginal = false;
     updateValues();
     displayImage();
     schedule();
   }
 
-  function defaults() {
-    contrast.value = smoothing.value = 0;
-    invert.checked = false;
-  }
-
-  function setDrawer(position) {
-    drawer.dataset.state = position;
-    controls.hidden = position === 'collapsed';
-    byId('heightHelp').hidden = position !== 'full';
-    byId('resetHeight').hidden = controls.hidden;
-    handle.setAttribute('aria-expanded', String(!controls.hidden));
-    const action = { collapsed: 'öffnen', half: 'ganz öffnen', full: 'einklappen' };
-    handle.setAttribute('aria-label', 'Height-Einstellungen ' + action[position]);
-    controls.scrollTop = 0;
+  function defaults(map) {
+    for (const input of map.controls.querySelectorAll('input')) {
+      if (input.type === 'checkbox') input.checked = input.defaultChecked;
+      else input.value = input.defaultValue;
+    }
   }
 
   let drag = null;
@@ -197,34 +258,39 @@ const heightEditor = (() => {
     setDrawer(next[drawer.dataset.state]);
   });
 
-  for (const input of [contrast, smoothing, invert]) input.addEventListener('input', changed);
-  byId('resetHeight').addEventListener('click', () => { defaults(); changed(); });
-  retry.addEventListener('click', changed);
+  for (const map of maps) {
+    map.controls.addEventListener('input', () => changed(map));
+    map.reset.addEventListener('click', () => { defaults(map); changed(map); });
+    map.tab.addEventListener('click', () => edit(map));
+    map.go.addEventListener('click', () => edit(map));
+  }
+  retry.addEventListener('click', () => changed(active));
   toggle.addEventListener('click', () => {
     showOriginal = !showOriginal;
     displayImage();
   });
-  sourceTab.addEventListener('click', () => edit(false));
-  heightTab.addEventListener('click', () => edit(true));
-  go.addEventListener('click', () => edit(true));
+  sourceTab.addEventListener('click', () => edit(null));
 
   return {
     attach(image) {
       original = image;
-      byId('frame').append(canvas);
-      heightTab.disabled = go.hidden = false;
+      for (const map of maps) {
+        byId('frame').append(map.canvas);
+        defaults(map);
+        map.position = 'half';
+      }
+      height.tab.disabled = height.go.hidden = false;
       byId('pickerLabel').classList.remove('primary');
-      defaults();
+      invalidate(height);
       updateValues();
-      setDrawer('half');
-      edit(false);
+      edit(null);
     },
     clear() {
       stop();
       original = null;
-      heightTab.disabled = go.hidden = true;
+      height.tab.disabled = height.go.hidden = true;
       byId('pickerLabel').classList.add('primary');
-      edit(false);
+      edit(null);
     }
   };
 })();

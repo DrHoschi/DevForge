@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#0b1017">
   <title>Texture Creator · DevForge</title>
   <link rel="icon" href="../../assets/tool-icons/texture-creator.png">
-  <link rel="stylesheet" href="style.css?v=tc-02">
-  <script defer src="height.js?v=tc-02"></script>
-  <script defer src="source.js?v=tc-02"></script>
+  <link rel="stylesheet" href="style.css?v=tc-03">
+  <script defer src="height.js?v=tc-03"></script>
+  <script defer src="source.js?v=tc-03"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -28,14 +28,14 @@
     </a>
     <img src="../../assets/tool-icons/texture-creator.png" width="50" height="50" alt="">
     <div><h1>Texture Creator</h1><p>Map Generator</p></div>
-    <span class="build">TC-02</span>
+    <span class="build">TC-03</span>
   </header>
 
   <main>
     <section id="intro">
       <img class="samples" src="oak.webp?v=tc-01" width="960" height="583" alt="">
       <h2>Ausgangsbild wählen</h2>
-      <p>Erstelle eine Height Map aus einem Foto oder einer Base Color.</p>
+      <p>Erstelle Height und Normal Maps aus einem Foto oder einer Base Color.</p>
     </section>
 
     <section id="result" aria-label="Bildvorschau" hidden>
@@ -51,9 +51,10 @@
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
         </button>
       </div>
-      <div id="heightTools" hidden>
+      <div id="mapTools" hidden>
         <p id="heightStatus" role="status" aria-atomic="true"></p>
-        <button id="retryHeight" hidden>Erneut versuchen</button>
+        <p id="normalStatus" role="status" aria-atomic="true" hidden></p>
+        <button id="retryMap" hidden>Erneut versuchen</button>
         <button id="toggleOriginal" aria-pressed="false">
           <svg aria-hidden="true"><use href="#photo"/></svg>
           <span>Original</span>
@@ -85,15 +86,19 @@
     <section id="drawer" data-state="half" aria-label="Height bearbeiten" hidden>
       <div class="drawer-head">
         <button id="drawerHandle" aria-expanded="true" aria-controls="heightControls">
-          <span class="grip"></span>Height
+          <span class="grip"></span><span id="mapName">Height</span>
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>
         </button>
-        <button id="resetHeight">
+        <button class="reset" id="resetHeight">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.1 7"/></svg>
+          Zurücksetzen
+        </button>
+        <button class="reset" id="resetNormal" hidden>
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.1 7"/></svg>
           Zurücksetzen
         </button>
       </div>
-      <div id="heightControls">
+      <div class="controls" id="heightControls">
         <label class="level">Kontrast
           <input type="range" id="contrast" min="-100" max="100" value="0">
           <output for="contrast" id="contrastValue">0</output>
@@ -105,9 +110,30 @@
         <label class="flip">Höhen umkehren
           <input type="checkbox" role="switch" id="invert">
         </label>
-        <div id="heightHelp" hidden>
+        <div class="help" id="heightHelp" hidden>
           <p>Height ist eine Schätzung. Prüfe Richtung und Stärke am Original.</p>
           <p>Hell = hoch, dunkel = tief. Glättung reduziert feine Details im Vorschaubild.</p>
+        </div>
+        <button id="goNormal" class="action primary" disabled>Weiter zu Normal
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="controls" id="normalControls" hidden>
+        <label class="level">Stärke
+          <input type="range" id="strength" min="0" max="10" step="0.1" value="2">
+          <output for="strength" id="strengthValue">2,0</output>
+        </label>
+        <label class="level">Detailgröße
+          <input type="range" id="detail" min="1" max="8" value="1">
+          <output for="detail" id="detailValue">1 px</output>
+        </label>
+        <label class="flip">
+          <span>Grünkanal umkehren<small id="convention">OpenGL · +Y</small></span>
+          <input type="checkbox" role="switch" id="flipGreen" aria-describedby="convention" aria-label="Grünkanal umkehren">
+        </label>
+        <div class="help" id="normalHelp" hidden>
+          <p>Die Normal Map zeigt die Neigung deiner bearbeiteten Height Map.</p>
+          <p>Mehr Stärke betont Kanten. Größere Abstände erfassen gröbere Strukturen. Die Umkehr wechselt zwischen OpenGL (+Y) und DirectX (−Y).</p>
         </div>
       </div>
     </section>
@@ -116,7 +142,7 @@
   <nav aria-label="Arbeitsschritte">
     <button id="sourceTab" aria-current="step"><svg aria-hidden="true"><use href="#photo"/></svg>Quelle</button>
     <button id="heightTab" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Height</button>
-    <button disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2.5 7 9.5-5 9.5 5v10L12 22l-9.5-5zM12 22V12L2.5 7M12 12l9.5-5"/></svg>Normal</button>
+    <button id="normalTab" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2.5 7 9.5-5 9.5 5v10L12 22l-9.5-5zM12 22V12L2.5 7M12 12l9.5-5"/></svg>Normal</button>
     <button disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3"/></svg>Export</button>
   </nav>
 

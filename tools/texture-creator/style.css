@@ -216,13 +216,19 @@ nav button:disabled { opacity: 1; cursor: default; color: #8290a1; }
   .build { letter-spacing: 0; padding: 2px 4px; }
 }
 
-/* TC-02 · Quelle und Height teilen sich Vorschau und Großansicht. */
-#goHeight { width: 100%; }
+/* Gemeinsame Vorschau und Großansicht. */
+#goHeight, #goNormal { width: 100%; }
+#goNormal { min-height: 44px; margin: 3px 0 6px; font-size: 1rem; }
+#goNormal:disabled { opacity: .5; cursor: default; }
+#normalControls .level { grid-template-columns: 5.8em minmax(0, 1fr) 3.75em; }
+#normalControls .flip { min-height: 57px; }
+#convention { display: block; color: var(--accent); font-weight: 600; font-size: .85rem; }
+#drawer[data-state="collapsed"] .reset { display: none; }
 #result:not([hidden]) + #actions .action { min-height: 46px; }
 #result:not([hidden]) + #actions .action + .action { margin-top: 8px; }
 nav > button { color: var(--muted); }
 nav [aria-current] { color: var(--accent); }
-#heightCanvas { display: block; width: 100%; height: 100%; object-fit: contain; }
+#frame canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
 main.editing { gap: 6px; padding: 10px 0 0; }
 .editing #result {
   min-height: 190px;
@@ -233,7 +239,7 @@ main.editing { gap: 6px; padding: 10px 0 0; }
 .editing .info { margin-bottom: 9px; flex-wrap: nowrap; }
 .editing #filename { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
 .editing #preview { min-height: 94px; }
-#heightTools {
+#mapTools {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -242,10 +248,10 @@ main.editing { gap: 6px; padding: 10px 0 0; }
   text-align: left;
   min-height: 48px;
 }
-#heightStatus { color: var(--muted); }
-#heightStatus[data-kind="busy"] { color: var(--accent); }
-#heightStatus[data-kind="error"] { color: #ffb4a1; }
-#toggleOriginal, #retryHeight {
+#mapTools [role="status"] { color: var(--muted); }
+#mapTools [role="status"][data-kind="busy"] { color: var(--accent); }
+#mapTools [role="status"][data-kind="error"] { color: #ffb4a1; }
+#toggleOriginal, #retryMap {
   border-radius: 9px;
   gap: 7px;
   padding-inline: 10px;
@@ -253,8 +259,8 @@ main.editing { gap: 6px; padding: 10px 0 0; }
   font-weight: 600;
   color: #e8edf5;
 }
-#toggleOriginal[aria-pressed="true"], #retryHeight { color: var(--accent); }
-#heightTools:has(#retryHeight:not([hidden])) #toggleOriginal { display: none; }
+#toggleOriginal[aria-pressed="true"], #retryMap { color: var(--accent); }
+#mapTools:has(#retryMap:not([hidden])) #toggleOriginal { display: none; }
 
 #drawer {
   display: flex;
@@ -301,13 +307,13 @@ main.editing { gap: 6px; padding: 10px 0 0; }
 .grip::after { content: ''; position: absolute; inset: -8px -12px -22px; }
 #drawerHandle svg { color: var(--muted); width: 1em; }
 #drawer[data-state="full"] #drawerHandle svg { transform: rotate(180deg); }
-#resetHeight {
+.reset {
   color: var(--muted);
   font-size: .9rem;
   gap: 6px;
   margin-top: 8px;
 }
-#heightControls { overflow-y: auto; overscroll-behavior: contain; padding: 3px 0 5px; border-top: 1px solid #364250; }
+.controls { overflow-y: auto; overscroll-behavior: contain; padding: 3px 0 5px; border-top: 1px solid #364250; }
 .level {
   display: grid;
   align-items: center;
@@ -375,13 +381,17 @@ main.editing { gap: 6px; padding: 10px 0 0; }
 }
 .flip input:checked { background: var(--accent); }
 .flip input:checked::before { transform: translateX(20px); background: #1b1203; }
-#heightHelp { font-size: .9rem; color: var(--muted); border-top: 1px solid #364250; }
-#heightHelp p { margin: 8px 0; }
-#heightHelp p:first-child { color: #ffe2ac; }
+.help { font-size: .9rem; color: var(--muted); border-top: 1px solid #364250; }
+.help p { margin: 8px 0; }
+.help p:first-child { color: #ffe2ac; }
+@media (max-height: 630px) and (orientation: portrait), (max-height: 405px) and (orientation: landscape) {
+  /* Auf kurzen Displays führt der feste Reiter weiter, ohne die Vorschau zu verdrängen. */
+  #goNormal { display: none; }
+}
 @media (max-width: 355px) {
   #drawer { padding-inline: 12px; }
   .level { gap: 6px; font-size: .93rem; }
-  #heightTools { font-size: .82rem; }
+  #mapTools { font-size: .82rem; }
 }
 @media (orientation: landscape) and (min-width: 540px) {
   main.editing { align-items: center; padding: 10px 12px; grid-template-rows: minmax(0, 1fr); gap: 12px; }
@@ -394,12 +404,12 @@ main.editing { gap: 6px; padding: 10px 0 0; }
   .editing .info { margin-bottom: 4px; font-size: .8rem; }
   #drawer { padding-inline: 10px; }
   #drawerHandle { min-height: 44px; font-size: 1rem; }
-  #resetHeight { margin-top: 0; padding-top: 8px; font-size: .83rem; }
+  .reset { margin-top: 0; padding-top: 8px; font-size: .83rem; }
   .level { font-size: .87rem; gap: 6px; }
-  #heightTools { font-size: .8rem; }
+  #mapTools { font-size: .8rem; }
 }
 @media (orientation: landscape) and (max-height: 355px) {
   main.editing { padding-block: 0; }
-  #heightControls { padding-block: 0; }
+  .controls { padding-block: 0; }
   .flip { margin-top: 0; min-height: 44px; }
 }

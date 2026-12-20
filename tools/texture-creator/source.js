@@ -39,7 +39,7 @@ async function checkType(file, fromCamera) {
 function clearSource() {
   if (!current) return;
   if (viewer.open) viewer.close();
-  heightEditor.clear();
+  mapEditor.clear();
   frame.replaceChildren();
   current.image.removeAttribute('src');
   if (current.url) URL.revokeObjectURL(current.url);
@@ -80,7 +80,7 @@ async function importSource(file, fromCamera) {
     frame.replaceChildren(image);
     intro.hidden = true;
     result.hidden = false;
-    heightEditor.attach(image);
+    mapEditor.attach(image);
     chooseLabel.textContent = 'Anderes Bild wählen';
     report('ready', '✓ Bild geladen');
     document.querySelector('main').scrollTop = 0;

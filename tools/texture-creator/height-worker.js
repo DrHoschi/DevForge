@@ -19,6 +19,8 @@ function readSource({ width, height, pixels }) {
   }
   return {
     width, height, gray, alpha, radius: 0,
+    heightId: null,
+    heightValues: new Uint8Array(count),
     filtered: new Uint8Array(count),
     columns: new Int32Array(width),
     weights: new Int32Array(width)
@@ -70,11 +72,12 @@ function smooth(radius) {
 }
 
 function render({ id, contrast, smoothing, invert }) {
+  source.heightId = null;
   if (!Number.isInteger(smoothing) || smoothing < 0 || smoothing > 12 ||
       !Number.isInteger(contrast) || Math.abs(contrast) > 100) {
     throw new Error('Ungültige Einstellungen');
   }
-  const { width, height, alpha } = source;
+  const { width, height, alpha, heightValues } = source;
   const levels = smooth(smoothing);
   const curve = new Uint8ClampedArray(256);
   for (let v = 0; v < curve.length; v++) {
@@ -84,11 +87,58 @@ function render({ id, contrast, smoothing, invert }) {
 
   const rgba = new Uint8Array(levels.length * 4);
   for (let i = 0, p = 0; i < levels.length; i++, p += 4) {
-    rgba[p] = rgba[p + 1] = rgba[p + 2] = curve[levels[i]];
+    heightValues[i] = curve[levels[i]];
+    rgba[p] = rgba[p + 1] = rgba[p + 2] = heightValues[i];
     rgba[p + 3] = alpha[i];
   }
   const pixels = rgba.buffer;
   self.postMessage({ type: 'result', id, width, height, pixels }, [pixels]);
+  // Das übertragene RGBA-Bild ist hier nicht mehr verfügbar. Die exakten
+  // Height-Werte nach Glättung, Kontrast und Umkehr bleiben für Normal erhalten.
+  source.heightId = id;
+}
+
+function renderNormal({ id, heightId, strength = 2, detail = 1, flipGreen = false }) {
+  if (!Number.isFinite(heightId) || heightId !== source?.heightId) {
+    self.postMessage({ type: 'error', id, message: 'Bitte zuerst die aktuelle Height Map berechnen.' });
+    return;
+  }
+  if (!Number.isFinite(id) || !Number.isFinite(strength) || strength < 0 || strength > 10 ||
+      !Number.isInteger(strength * 10) || !Number.isInteger(detail) || detail < 1 || detail > 8 ||
+      typeof flipGreen !== 'boolean') {
+    throw new Error('Ungültige Normal-Einstellungen');
+  }
+
+  const { width, height, alpha, heightValues: h } = source;
+  const rgba = new Uint8Array(h.length * 4);
+  // Zentrale Differenzen im Abstand ±detail. Bildzeilen laufen nach unten,
+  // deshalb hat die Y-Komponente für OpenGL das umgekehrte Vorzeichen zu X.
+  const scale = strength / (2 * detail * 255);
+  for (let y = 0; y < height; y++) {
+    const row = y * width;
+    const above = Math.max(0, y - detail) * width;
+    const below = Math.min(height - 1, y + detail) * width;
+    for (let x = 0; x < width; x++) {
+      const i = row + x;
+      const left = row + Math.max(0, x - detail);
+      const right = row + Math.min(width - 1, x + detail);
+      const up = above + x;
+      const down = below + x;
+      // Vollständig transparente Nachbarn erzeugen keine künstlichen Stufen.
+      const k = alpha[i] ? scale : 0;
+      const nx = ((alpha[left] ? h[left] : h[i]) - (alpha[right] ? h[right] : h[i])) * k;
+      const ny = ((alpha[down] ? h[down] : h[i]) - (alpha[up] ? h[up] : h[i])) * k;
+      const z = 127.5 / Math.sqrt(1 + nx * nx + ny * ny);
+      const green = Math.round(127.5 + ny * z);
+      const p = i * 4;
+      rgba[p] = Math.round(127.5 + nx * z);
+      rgba[p + 1] = flipGreen ? 255 - green : green;
+      rgba[p + 2] = Math.round(127.5 + z);
+      rgba[p + 3] = alpha[i];
+    }
+  }
+  const pixels = rgba.buffer;
+  self.postMessage({ type: 'normal', id, heightId, width, height, pixels }, [pixels]);
 }
 
 self.onmessage = ({ data }) => {
@@ -98,8 +148,13 @@ self.onmessage = ({ data }) => {
       source = readSource(data);
     } else if (data.type === 'render') {
       render(data);
+    } else if (data.type === 'normal') {
+      renderNormal(data);
     }
   } catch {
-    self.postMessage({ type: 'error', id: data.id, message: 'Height konnte nicht berechnet werden. Bitte wähle ein kleineres Bild.' });
+    const message = data.type === 'normal'
+      ? 'Normal Map konnte nicht berechnet werden. Bitte prüfe die Einstellungen oder wähle ein kleineres Bild.'
+      : 'Height konnte nicht berechnet werden. Bitte wähle ein kleineres Bild.';
+    self.postMessage({ type: 'error', id: data.id, message });
   }
 };
