@@ -1,4 +1,4 @@
-"""TC-01: lokaler Browsertest ohne echte Kamera oder externe Dienste."""
+"""Lokaler Browsertest des Quellenimports ohne echte Kamera oder externe Dienste."""
 
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -38,11 +38,13 @@ def test_source(page):
         assert page.inner_text("#filename") == name
         assert page.inner_text("#dimensions") == size, page.inner_text("#dimensions")
         assert page.is_visible("#preview img") and not page.is_visible("#intro")
-        assert page.locator("nav button:disabled").count() == 3
+        assert page.is_enabled("#heightTab") and page.is_visible("#goHeight")
+        assert page.locator("nav button:disabled").count() == 2
 
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     assert not page.is_visible("#result")
+    assert page.is_disabled("#heightTab")
     for width, height in [(320,568), (402,750), (568,320), (667,320), (844,390), (1440,900)]:
         page.set_viewport_size(dict(width=width, height=height))
         assert page.evaluate("""() => {
@@ -71,6 +73,7 @@ def test_source(page):
         page.wait_for_selector('#status[data-kind="error"]')
         assert text in page.inner_text("#status")
         assert not page.is_visible("#result") and not page.locator("#frame img").count()
+        assert page.is_disabled("#heightTab")
     page.set_input_files("#picker",png)
     check("eiche.png","2048 × 2048 px")
     print("Cancel, empty, unsupported, corrupt, retry OK")
@@ -86,6 +89,7 @@ def test_source(page):
         page.set_input_files("#picker",png)
         page.wait_for_function("() => !!window.finish")
         assert page.is_visible('#status[data-kind="busy"]') and not page.is_visible("#result")
+        assert page.is_disabled("#heightTab")
         page.set_input_files("#picker",webp)
         check("eiche.png","92 × 48 px")
         page.evaluate("() => {window.finish(); delete window.finish}")
@@ -106,7 +110,7 @@ def test_source(page):
     print("Hub OK")
 
 
-if __name__ == "__main__":
+def run(test):
     root = Path(__file__).resolve().parents[1]
     handler = partial(Handler, directory=str(root))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as pw:
@@ -115,8 +119,12 @@ if __name__ == "__main__":
         try:
             print("Chromium", browser.version)
             page = browser.new_page(viewport={"width": 402, "height": 750}, is_mobile=True, has_touch=True)
-            page.goto(f"http://127.0.0.1:{server.server_port}/tools/texture-creator/?v=tc-01")
-            test_source(page)
+            page.goto(f"http://127.0.0.1:{server.server_port}/tools/texture-creator/?v=tc-02")
+            test(page)
         finally:
             browser.close()
             server.shutdown()
+
+
+if __name__ == "__main__":
+    run(test_source)
