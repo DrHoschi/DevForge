@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1017">
+  <title>Texture Creator · DevForge</title>
+  <link rel="icon" href="../../assets/tool-icons/texture-creator.png">
+  <link rel="stylesheet" href="style.css?v=tc-01">
+  <script defer src="source.js?v=tc-01"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="photo" viewBox="0 0 24 24">
+      <rect x="2.5" y="3.5" width="19" height="17" rx="2.5"/>
+      <circle cx="8" cy="9" r="1.7"/><path d="m3 17 5-4 3 2 5-5 5 5"/>
+    </symbol>
+    <symbol id="camera" viewBox="0 0 24 24">
+      <path d="M4 6.5h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z"/>
+      <circle cx="12" cy="13" r="4"/>
+    </symbol>
+  </svg>
+
+  <header>
+    <a class="back" href="../../" aria-label="Zurück zum DevForge Hub">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg>
+    </a>
+    <img src="../../assets/tool-icons/texture-creator.png" width="50" height="50" alt="">
+    <div><h1>Texture Creator</h1><p>Map Generator</p></div>
+    <span class="build">TC-01</span>
+  </header>
+
+  <main>
+    <section id="intro">
+      <img class="samples" src="oak.webp?v=tc-01" width="960" height="583" alt="">
+      <h2>Ausgangsbild wählen</h2>
+      <p>Wähle eine Base Color oder fotografiere eine Oberfläche.</p>
+    </section>
+
+    <section id="result" aria-label="Originalansicht" hidden>
+      <div class="info">
+        <svg aria-hidden="true"><use href="#photo"/></svg>
+        <bdi id="filename"></bdi>
+        <span id="dimensions"></span>
+      </div>
+      <div id="preview">
+        <div id="frame"></div>
+        <span class="badge">Original</span>
+        <button id="enlarge" type="button" aria-label="Original vergrößern" aria-haspopup="dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <div id="actions">
+      <p id="status" role="status" aria-atomic="true"></p>
+      <label class="action primary">
+        <input id="picker" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp">
+        <svg aria-hidden="true"><use href="#photo"/></svg>
+        <span id="chooseLabel">Bild wählen</span>
+      </label>
+      <label class="action">
+        <input id="capture" type="file" accept="image/*" capture="environment">
+        <svg aria-hidden="true"><use href="#camera"/></svg>
+        Foto aufnehmen
+      </label>
+      <p class="formats">PNG · JPG/JPEG · WebP</p>
+      <p class="local">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        Dein Original bleibt auf diesem Gerät.
+      </p>
+    </div>
+  </main>
+
+  <nav aria-label="Arbeitsschritte">
+    <span aria-current="step"><svg aria-hidden="true"><use href="#photo"/></svg>Quelle</span>
+    <button disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Height</button>
+    <button disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2.5 7 9.5-5 9.5 5v10L12 22l-9.5-5zM12 22V12L2.5 7M12 12l9.5-5"/></svg>Normal</button>
+    <button disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3"/></svg>Export</button>
+  </nav>
+
+  <dialog id="viewer" aria-label="Original in Großansicht">
+    <form method="dialog"><button autofocus aria-label="Schließen">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg>
+    </button></form>
+  </dialog>
+</body>
+</html>
