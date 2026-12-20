@@ -119,7 +119,7 @@ def run(test):
         try:
             print("Chromium", browser.version)
             page = browser.new_page(viewport={"width": 402, "height": 750}, is_mobile=True, has_touch=True)
-            page.goto(f"http://127.0.0.1:{server.server_port}/tools/texture-creator/?v=tc-03")
+            page.goto(f"http://127.0.0.1:{server.server_port}/tools/texture-creator/?v=tc-04")
             test(page)
         finally:
             browser.close()

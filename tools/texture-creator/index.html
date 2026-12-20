@@ -6,9 +6,10 @@
   <meta name="theme-color" content="#0b1017">
   <title>Texture Creator · DevForge</title>
   <link rel="icon" href="../../assets/tool-icons/texture-creator.png">
-  <link rel="stylesheet" href="style.css?v=tc-03">
-  <script defer src="height.js?v=tc-03"></script>
-  <script defer src="source.js?v=tc-03"></script>
+  <link rel="stylesheet" href="style.css?v=tc-04">
+  <script defer src="views.js?v=tc-04"></script>
+  <script defer src="height.js?v=tc-04"></script>
+  <script defer src="source.js?v=tc-04"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -28,7 +29,7 @@
     </a>
     <img src="../../assets/tool-icons/texture-creator.png" width="50" height="50" alt="">
     <div><h1>Texture Creator</h1><p>Map Generator</p></div>
-    <span class="build">TC-03</span>
+    <span class="build">TC-04</span>
   </header>
 
   <main>
@@ -45,8 +46,19 @@
         <span id="dimensions"></span>
       </div>
       <div id="preview">
-        <div id="frame"></div>
+        <div id="frame">
+          <div id="surface">
+            <canvas id="tileCanvas" width="0" height="0" hidden></canvas>
+            <div id="wipe" hidden>
+              <input id="split" type="range" min="0" max="100" value="50" aria-label="Anteil des Originals links">
+              <span aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg>
+              </span>
+            </div>
+          </div>
+        </div>
         <span class="badge" id="imageLabel">Original</span>
+        <span class="badge" id="mapLabel" hidden></span>
         <button id="enlarge" type="button" aria-label="Original vergrößern" aria-haspopup="dialog">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
         </button>
@@ -55,10 +67,27 @@
         <p id="heightStatus" role="status" aria-atomic="true"></p>
         <p id="normalStatus" role="status" aria-atomic="true" hidden></p>
         <button id="retryMap" hidden>Erneut versuchen</button>
-        <button id="toggleOriginal" aria-pressed="false">
-          <svg aria-hidden="true"><use href="#photo"/></svg>
-          <span>Original</span>
-        </button>
+        <p id="viewError" role="alert" hidden>Die Kachelansicht konnte nicht geladen werden. Versuche ein kleineres Bild.</p>
+        <div id="viewTools">
+          <div id="viewModes" role="group" aria-label="Vorschau">
+            <button id="viewSingle" data-mode="single" aria-pressed="true">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/></svg>
+              Einzelbild
+            </button>
+            <button id="viewCompare" data-mode="compare" aria-pressed="false">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M8 5H3v14h5m8-14h5v14h-5"/></svg>
+              Vergleich
+            </button>
+            <button id="viewTiles" data-mode="tiles" aria-pressed="false" aria-label="Kacheln 3 × 3">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18m6-18v18M3 9h18M3 15h18"/></svg>
+              3×3
+            </button>
+          </div>
+          <button id="toggleOriginal" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#photo"/></svg>
+            <span>Original</span>
+          </button>
+        </div>
       </div>
     </section>
 

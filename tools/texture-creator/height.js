@@ -6,7 +6,6 @@ const mapEditor = (() => {
   const sourceTab = byId('sourceTab');
   const drawer = byId('drawer');
   const handle = byId('drawerHandle');
-  const toggle = byId('toggleOriginal');
   const retry = byId('retryMap');
   const contrast = byId('contrast');
   const smoothing = byId('smoothing');
@@ -34,7 +33,6 @@ const mapEditor = (() => {
   const maps = [height, normal];
   let original = null;
   let active = null;
-  let showOriginal = false;
   let worker = null;
   let job = null;
   let sequence = 0;
@@ -42,19 +40,11 @@ const mapEditor = (() => {
   let watchdog = 0;
 
   function displayImage() {
-    const source = !active || showOriginal;
-    if (original) original.hidden = !source;
     for (const map of maps) {
-      map.canvas.hidden = source || active !== map || !map.visible;
+      map.canvas.hidden = active !== map || !map.visible;
       map.status.hidden = active !== map;
     }
-    const label = source ? 'Original' : active.label;
-    byId('imageLabel').textContent = label;
-    byId('viewer').setAttribute('aria-label', label + ' in Großansicht');
-    byId('enlarge').setAttribute('aria-label', label + ' vergrößern');
-    byId('enlarge').hidden = !source && !active.visible;
-    toggle.setAttribute('aria-pressed', String(showOriginal));
-    toggle.querySelector('span').textContent = showOriginal ? active.name : 'Original';
+    previewViews.show(original, active);
     retry.hidden = active?.status.dataset.kind !== 'error';
   }
 
@@ -82,7 +72,7 @@ const mapEditor = (() => {
     for (const tab of [sourceTab, height.tab, normal.tab]) tab.removeAttribute('aria-current');
     (map ? map.tab : sourceTab).setAttribute('aria-current', 'step');
     if (map) setDrawer(map.position);
-    showOriginal = false;
+    previewViews.showMap();
     displayImage();
     main.scrollTop = 0;
     if (map && !map.ready) schedule();
@@ -143,6 +133,7 @@ const mapEditor = (() => {
       const image = new ImageData(new Uint8ClampedArray(data.pixels), data.width, data.height);
       canvas.getContext('2d').putImageData(image, 0, 0);
       map.ready = map.visible = true;
+      previewViews.invalidateTiles(map.canvas);
       if (map === height) normal.tab.disabled = normal.go.disabled = false;
       const scaled = original.naturalWidth !== canvas.width || original.naturalHeight !== canvas.height;
       const hint = map === height ? 'Hell = hoch · Dunkel = tief' : 'Aus aktueller Height';
@@ -165,7 +156,7 @@ const mapEditor = (() => {
     ctx.drawImage(original, 0, 0, width, rows);
     const pixels = ctx.getImageData(0, 0, width, rows).data.buffer;
     ctx.clearRect(0, 0, width, rows);
-    worker = new Worker('height-worker.js?v=tc-03');
+    worker = new Worker('height-worker.js?v=tc-04');
     worker.onmessage = receive;
     worker.onerror = worker.onmessageerror = event => {
       if (event.target === worker) fail();
@@ -217,7 +208,7 @@ const mapEditor = (() => {
 
   function changed(map) {
     invalidate(map);
-    showOriginal = false;
+    previewViews.showMap();
     updateValues();
     displayImage();
     schedule();
@@ -265,17 +256,15 @@ const mapEditor = (() => {
     map.go.addEventListener('click', () => edit(map));
   }
   retry.addEventListener('click', () => changed(active));
-  toggle.addEventListener('click', () => {
-    showOriginal = !showOriginal;
-    displayImage();
-  });
+  previewViews.bind(displayImage);
   sourceTab.addEventListener('click', () => edit(null));
 
   return {
     attach(image) {
       original = image;
+      previewViews.reset();
       for (const map of maps) {
-        byId('frame').append(map.canvas);
+        byId('tileCanvas').before(map.canvas);
         defaults(map);
         map.position = 'half';
       }
@@ -288,6 +277,7 @@ const mapEditor = (() => {
     clear() {
       stop();
       original = null;
+      previewViews.reset();
       height.tab.disabled = height.go.hidden = true;
       byId('pickerLabel').classList.add('primary');
       edit(null);

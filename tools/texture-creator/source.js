@@ -40,7 +40,7 @@ function clearSource() {
   if (!current) return;
   if (viewer.open) viewer.close();
   mapEditor.clear();
-  frame.replaceChildren();
+  current.image.remove();
   current.image.removeAttribute('src');
   if (current.url) URL.revokeObjectURL(current.url);
   current = null;
@@ -77,7 +77,7 @@ async function importSource(file, fromCamera) {
     // Bilddekodierung berücksichtigt EXIF bereits; keine zweite Drehung.
     filename.textContent = file.name;
     dimensions.textContent = image.naturalWidth + ' × ' + image.naturalHeight + ' px';
-    frame.replaceChildren(image);
+    document.querySelector('#surface').prepend(image);
     intro.hidden = true;
     result.hidden = false;
     mapEditor.attach(image);
