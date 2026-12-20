@@ -2,12 +2,11 @@
 
 Stand: 20.12.2026 · [DrHoschi/DevForge](https://github.com/DrHoschi/DevForge) · Standardbranch `main`
 
-**Aktiv: Texture Creator · TC-01 – Startseite und Bildimport auf `feature/texture-creator-v1`.** [Gate 1](TEXTURE_CREATOR_GATE_1.md) ist als Bedienentscheidung abgeschlossen. Block 1 ist als Testbuild vorhanden. Die Abnahme auf iPhone Safari ist offen.
+**Aktiv: Texture Creator · TC-02 – Height-Bearbeitung auf `feature/texture-creator-v1`.** [Bedienung und Blockfolge](TEXTURE_CREATOR_GATE_1.md) · [Testanleitung und Nachweise](../tools/texture-creator/README.md).
 
-- [Produktcommit `553b55958975edbcc4fa08732f303e8ae2884d3c`](https://github.com/DrHoschi/DevForge/commit/553b55958975edbcc4fa08732f303e8ae2884d3c) · [Testbuild und Prüfablauf](../tools/texture-creator/README.md).
-- „Bild wählen“ und „Foto aufnehmen“ führen zur lokalen Originalansicht mit Dateiname, ausgerichteter Pixelgröße und Großansicht. Height, Normal und Export sind gesperrt.
-- [Automatisierter Test](../tests/texture_creator_source.py) in Chromium bestanden, Kameraeingabe per Datei simuliert. Echte Aufnahme, Safari und Verhalten unter Gerätelast sind offen. Kein Pages-Deploy, kein Freeze oder Merge.
-
+- TC-01: Der Nutzer hat den iPhone-Test für Bildauswahl, Kamera und Originalansicht am 20.12.2026 als erfolgreich bestätigt und TC-02 freigegeben. Keine separate Versionsangabe zu iOS/Safari oder Messung der Leistungsgrenzen.
+- TC-02: [Produktcommit `f4f26e3e99160031d1cdb580e413c49a778badb1`](https://github.com/DrHoschi/DevForge/commit/f4f26e3e99160031d1cdb580e413c49a778badb1) auf [`9d75abb`](https://github.com/DrHoschi/DevForge/commit/9d75abbd6c66e0546ce4f65f95aca507ed3d2ab3). Kontrast, Glättung, Umkehrung, Reset, Originalumschaltung und dreistufiges Menü. Die Vorschau ist auf 2048 px je Seite begrenzt. Normal und Export sind gesperrt.
+- [Import](../tests/texture_creator_source.py) und [Height](../tests/texture_creator_height.py) in Chromium bestanden. TC-02 auf dem Gerät offen. Kein Pages-Deploy, kein Freeze oder Merge.
 - Geprüfte Basis auf `main` (13 Hub-Einträge): [`87d56d7c02c672bf9d008bc0c03ddc6b2f56d006`](https://github.com/DrHoschi/DevForge/commit/87d56d7c02c672bf9d008bc0c03ddc6b2f56d006).
 - Ausgangspunkt des Feature-Branches: [Gate-1-Dokumentation `4547e4f`](https://github.com/DrHoschi/DevForge/commit/4547e4f417c218268e0ded07e06cfdd7149a71fd) auf dieser Basis.
 - [Roadmap](ROADMAP.md) · [Funktionen und Bedienwege je Werkzeug](TOOL_CHECKLIST.md) · [Tests und Auslieferung](TEST_DEPLOY.md).
@@ -47,4 +46,4 @@ DF-05 entscheidet über Manifest und Voraussetzungen, DF-06 über das Zielprofil
 
 ## Nächster zulässiger Schritt
 
-**TC-01 in Safari auf dem iPhone 16 Pro prüfen.** Den Feature-Stand lokal im selben Netz bereitstellen und die Kennung prüfen. Nach [Prüfliste](../tools/texture-creator/README.md) Kamera, Ausrichtung, Abbruch, Dateiauswahl und Wechsel kontrollieren. Gerätebefund und SHA festhalten, Probleme im Quellenblock beheben. Danach über Height entscheiden. Die gemeinsame Pages-Adresse und `main` sind davon getrennt.
+**TC-02 in Safari auf dem iPhone 16 Pro prüfen.** Kennung abgleichen, strukturiertes Foto laden, Kontrast und Glättung schnell ändern, Höhen zweimal umkehren, mit dem Original vergleichen, alle drei Menüpositionen und Reset prüfen. Beim Quellenwechsel dürfen keine alten Werte oder Ergebnisse zurückbleiben. Befund festhalten und etwaige Fehler beheben, bevor TC-03 (Normal aus der aktuellen Height) beginnt.

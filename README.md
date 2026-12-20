@@ -4,7 +4,7 @@ DevForge ist die zentrale webbasierte Entwickler-Toolbox für unterschiedliche S
 
 [Projektstand](docs/PROJECT_STATUS.md) · [Roadmap](docs/ROADMAP.md) · [Werkzeuge und Prüfstand](docs/TOOL_CHECKLIST.md) · [Tests und Deployments](docs/TEST_DEPLOY.md)
 
-**Auf `feature/texture-creator-v1`:** [Texture Creator · TC-01](tools/texture-creator/README.md) zum Auswählen oder Fotografieren und Prüfen des Originals. [Bedienstruktur und V1-Plan](docs/TEXTURE_CREATOR_GATE_1.md). Height, Normal und Export folgen später. Texture Lab bleibt der 3D-Tester.
+**Auf `feature/texture-creator-v1`:** [Texture Creator · TC-02](tools/texture-creator/README.md) erstellt eine einstellbare Height-Vorschau aus einem Bild oder Foto. [Bedienstruktur und V1-Plan](docs/TEXTURE_CREATOR_GATE_1.md). Normal und Export folgen später. Texture Lab bleibt der 3D-Tester.
 
 ## Tool Hub – Authority-Stand
 `DF-HUB-01 – PASS / 0 BLOCKER / FROZEN`

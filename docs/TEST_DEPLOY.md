@@ -2,6 +2,13 @@
 
 [Projektstand](PROJECT_STATUS.md) · [Werkzeugnachweise](TOOL_CHECKLIST.md) · [Creator-Prüffälle](TEXTURE_CREATOR_GATE_1.md)
 
+## Texture Creator · privater iPhone-Test
+
+Die private Testadresse ist vom öffentlichen DevForge-Hub getrennt. Das Startdokument enthält eine Prüfliste. Die sieben Webdateien des Creators einschließlich Icon, Illustration und Worker wurden vor der Bereitstellung mit dem Produktstand abgeglichen. Der Name der bestehenden Testadresse enthält noch TC-01; für den Test die Kennung **TC-02** im Creator prüfen.
+
+- **TC-01** · [`553b559`](https://github.com/DrHoschi/DevForge/commit/553b55958975edbcc4fa08732f303e8ae2884d3c) · privater Stand `d49f8a0` · Rückmeldung auf dem iPhone positiv, [Nachweisgrenzen](../tools/texture-creator/README.md).
+- **TC-02** · 20.12.2026 · [`f4f26e3`](https://github.com/DrHoschi/DevForge/commit/f4f26e3e99160031d1cdb580e413c49a778badb1) · privater Stand `2d2726d5320db60df1c00e1d2ed98488c866640c` · Version `appgver_5d1ca0eb234c8191bdf208cd7a536c02` erfolgreich bereitgestellt, [Gerätetest](../tools/texture-creator/README.md) ausstehend.
+
 ## Wohin wird veröffentlicht?
 
 [DevForge](https://drhoschi.github.io/DevForge/) · [Texture Lab](https://drhoschi.github.io/DevForge/tools/texture-lab/)
@@ -30,4 +37,4 @@ Beide `main`-Läufe belegen `87d56d7c02c672bf9d008bc0c03ddc6b2f56d006`. Zusätzl
 | --- | --- | --- | --- | --- | --- |
 | Beispiel: Creator, Quellenwechsel | offen | automatisiert und Gerät separat | offen | Nach B darf kein Export von A verfügbar sein | nicht ausgeführt |
 
-Für Gate 1 ist kein Test-Deploy vorgesehen. Die Entscheidung über einen einzigen Hauptworkflow oder einen getrennten Test-Endpunkt ist eine eigene Aufgabe.
+Für Gate 1 ist kein Test-Deploy vorgesehen. Die Entscheidung über einen einzigen Hauptworkflow oder einen getrennten Pages-Test-Endpunkt ist eine eigene Aufgabe.
