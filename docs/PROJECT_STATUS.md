@@ -2,11 +2,12 @@
 
 Stand: 20.12.2026 · [DrHoschi/DevForge](https://github.com/DrHoschi/DevForge) · Standardbranch `main`
 
-**Aktiv: Texture Creator · TC-02 – Height-Bearbeitung auf `feature/texture-creator-v1`.** [Bedienung und Blockfolge](TEXTURE_CREATOR_GATE_1.md) · [Testanleitung und Nachweise](../tools/texture-creator/README.md).
+**Aktiv: Texture Creator · TC-03 – Normal Map aus bearbeiteter Height auf `feature/texture-creator-v1`.** [Bedienung und Blockfolge](TEXTURE_CREATOR_GATE_1.md) · [Testanleitung und Nachweise](../tools/texture-creator/README.md).
 
 - TC-01: Der Nutzer hat den iPhone-Test für Bildauswahl, Kamera und Originalansicht am 20.12.2026 als erfolgreich bestätigt und TC-02 freigegeben. Keine separate Versionsangabe zu iOS/Safari oder Messung der Leistungsgrenzen.
-- TC-02: [Produktcommit `f4f26e3e99160031d1cdb580e413c49a778badb1`](https://github.com/DrHoschi/DevForge/commit/f4f26e3e99160031d1cdb580e413c49a778badb1) auf [`9d75abb`](https://github.com/DrHoschi/DevForge/commit/9d75abbd6c66e0546ce4f65f95aca507ed3d2ab3). Kontrast, Glättung, Umkehrung, Reset, Originalumschaltung und dreistufiges Menü. Die Vorschau ist auf 2048 px je Seite begrenzt. Normal und Export sind gesperrt.
-- [Import](../tests/texture_creator_source.py) und [Height](../tests/texture_creator_height.py) in Chromium bestanden. TC-02 auf dem Gerät offen. Kein Pages-Deploy, kein Freeze oder Merge.
+- TC-02: [Height](https://github.com/DrHoschi/DevForge/commit/f4f26e3e99160031d1cdb580e413c49a778badb1) mit Kontrast, Glättung und Umkehrung. Der Nutzer hat TC-03 ausdrücklich beauftragt. Ein eigener iPhone-Befund für TC-02 liegt noch nicht vor.
+- TC-03: Produktcommit [`37f684b`](https://github.com/DrHoschi/DevForge/commit/37f684b5ccdcd3f32a01a979533b399ea4d41467) auf [`420fb38`](https://github.com/DrHoschi/DevForge/commit/420fb3896b456d324106551ab685773f3e777c63). Normal aus der aktuellen Height mit Stärke, Detailgröße und Grünkanal-Umkehr. Änderungen an Height sperren die alte Normal sofort. Die Vorschau ist auf 2048 px an der längsten Seite begrenzt. Export bleibt gesperrt.
+- [Import](../tests/texture_creator_source.py), [Height](../tests/texture_creator_height.py) und [Normal](../tests/texture_creator_normal.py) in Chromium bestanden. [Privater Testbuild TC-03](TEST_DEPLOY.md) bereitgestellt. Beide Map-Schritte auf dem Gerät offen. Kein Pages-Deploy, Freeze oder Merge.
 - Geprüfte Basis auf `main` (13 Hub-Einträge): [`87d56d7c02c672bf9d008bc0c03ddc6b2f56d006`](https://github.com/DrHoschi/DevForge/commit/87d56d7c02c672bf9d008bc0c03ddc6b2f56d006).
 - Ausgangspunkt des Feature-Branches: [Gate-1-Dokumentation `4547e4f`](https://github.com/DrHoschi/DevForge/commit/4547e4f417c218268e0ded07e06cfdd7149a71fd) auf dieser Basis.
 - [Roadmap](ROADMAP.md) · [Funktionen und Bedienwege je Werkzeug](TOOL_CHECKLIST.md) · [Tests und Auslieferung](TEST_DEPLOY.md).
@@ -46,4 +47,4 @@ DF-05 entscheidet über Manifest und Voraussetzungen, DF-06 über das Zielprofil
 
 ## Nächster zulässiger Schritt
 
-**TC-02 in Safari auf dem iPhone 16 Pro prüfen.** Kennung abgleichen, strukturiertes Foto laden, Kontrast und Glättung schnell ändern, Höhen zweimal umkehren, mit dem Original vergleichen, alle drei Menüpositionen und Reset prüfen. Beim Quellenwechsel dürfen keine alten Werte oder Ergebnisse zurückbleiben. Befund festhalten und etwaige Fehler beheben, bevor TC-03 (Normal aus der aktuellen Height) beginnt.
+**TC-02 und TC-03 gemeinsam in Safari auf dem iPhone 16 Pro prüfen.** Kennung TC-03 abgleichen, strukturiertes Foto aufnehmen, Height bearbeiten und in Normal Stärke, Detailgröße und Grünkanal testen. Height erneut ändern: Beim nächsten Aufruf muss Normal das geänderte Relief mit den bisherigen Normal-Einstellungen zeigen. Beide Resets und Quellenwechsel prüfen. Befunde getrennt festhalten und Abweichungen vor TC-04 (Vergleich und Kachelprüfung) klären.

@@ -38,7 +38,8 @@ Entscheidung vom 20.12.2026 nach der gemeinsamen Durchsicht: Die vier Schritte u
 - Unter den drei Beispielkarten stehen „Bild wählen“ als Hauptaktion und „Foto aufnehmen“ als zweite, direkt sichtbare Aktion. Die Karten illustrieren den Ablauf. Es ist kein Beispielbild vorausgewählt.
 - Die Dateiauswahl öffnet den Systemdialog. Die Aufnahme fordert die rückseitige Kamera an. Je nach Gerät kann stattdessen eine Dateiauswahl erscheinen. Beide Wege führen zur gleichen lokalen Prüfung und Originalansicht. Die App verändert die Datei nicht und lädt sie nicht hoch.
 - **TC-01** endete bei der Originalansicht. Beide Importwege bleiben zum Ersetzen erreichbar.
-- **TC-02** aktiviert nach dem Laden den Reiter Height und „Weiter zu Height“. Einzelansicht mit Umschaltung auf das Original und Großansicht. Der graue Griff schaltet per Tipp oder Ziehen zwischen maximaler Vorschau, Bearbeitung und Bearbeitung mit Legende um. Der geteilte Vergleich und 3×3 bleiben Block 4 vorbehalten; Normal und Export sind gesperrt.
+- **TC-02** aktiviert nach dem Laden den Reiter Height und „Weiter zu Height“. Einzelansicht mit Umschaltung auf das Original und Großansicht. Der graue Griff schaltet per Tipp oder Ziehen zwischen maximaler Vorschau, Bearbeitung und Bearbeitung mit Legende um. Der geteilte Vergleich und 3×3 bleiben Block 4 vorbehalten.
+- **TC-03** schaltet „Normal“ erst bei fertiger Height frei. Bei knapper Höhe führt der Reiter unten zum nächsten Schritt, sonst zusätzlich „Weiter zu Normal“. Die Normal-Vorschau bietet das gleiche Menü, Originalumschaltung und Großansicht. Eine Änderung an Height verwirft die alte Normal, behält aber deren Einstellungen. Ein neues Bild setzt beide Maps zurück. Export ist gesperrt.
 
 ### Zustände und Sonderfälle
 
@@ -49,19 +50,19 @@ Entscheidung vom 20.12.2026 nach der gemeinsamen Durchsicht: Die vier Schritte u
 
 ## V1 · Blockfolge und Abnahme
 
-**Freigabe:** Die Bedienstruktur einschließlich Kamera und Detailgröße ist festgelegt. Block 1 wurde auf dem iPhone bestätigt, Block 2 ist als Testbuild auf `feature/texture-creator-v1` umgesetzt. [Bedienung, Browsertest und Gerätetest](../tools/texture-creator/README.md). Der Abschluss der Planung ist keine Geräteabnahme.
+**Freigabe:** Die Bedienstruktur einschließlich Kamera und Detailgröße ist festgelegt. Block 1 wurde auf dem iPhone bestätigt, Blöcke 2 und 3 sind als Testbuild auf `feature/texture-creator-v1` umgesetzt. [Bedienung, Browsertest und Gerätetest](../tools/texture-creator/README.md). Der Abschluss der Planung ist keine Geräteabnahme.
 
 | Block | Prüffall und erwartetes Ergebnis | Code | Automatisch | iPhone Safari |
 | --- | --- | --- | --- | --- |
 | 1 · Quelle | Bild wählen und Foto aufnehmen; PNG, JPG/JPEG, WebP und gedrehtes Hochformat: Name, Pixel und Orientierung stimmen. Bei leerer oder defekter Datei erscheinen eine Fehlermeldung und eine erneute Auswahl. | [`553b559`](https://github.com/DrHoschi/DevForge/commit/553b55958975edbcc4fa08732f303e8ae2884d3c) | [Chromium bestanden](../tests/texture_creator_source.py), Kameraeingabe simuliert | [Nutzerrückmeldung positiv](../tools/texture-creator/README.md), keine Einzelprotokolle |
 | 2 · Height | Graukeil, einfarbige Fläche und Holzfoto: Glättung und Kontrast sichtbar, Umkehr zweimal ergibt Ausgangsbild, Reset lässt Original intakt. | [`f4f26e3`](https://github.com/DrHoschi/DevForge/commit/f4f26e3e99160031d1cdb580e413c49a778badb1) | [Chromium bestanden](../tests/texture_creator_height.py): Graukeil, Fläche und Holzillustration | echtes Foto und Bedienung offen |
-| 3 · Normal | Ebene bleibt neutral (8 Bit ca. 128/128/255); gerichtete Rampe reagiert auf Stärke. Detailgröße an feiner und grober Struktur vergleichen. Grünwechsel invertiert nur G. Neue Height ersetzt die alte Ableitung. | offen | offen | offen |
+| 3 · Normal | Ebene bleibt neutral (8 Bit ca. 128/128/255); gerichtete Rampe reagiert auf Stärke. Detailgröße an feiner und grober Struktur vergleichen. Grünwechsel invertiert nur G. Neue Height ersetzt die alte Ableitung. | [`37f684b`](https://github.com/DrHoschi/DevForge/commit/37f684b5ccdcd3f32a01a979533b399ea4d41467) | [Chromium bestanden](../tests/texture_creator_normal.py): Rampe, Rippen, Ebene, Kanalwechsel, neue Height und Quellenwechsel | offen |
 | 4 · Ansichten | Einzelbild, Vergleich und 3×3 zeigen dieselbe Orientierung. Definierte Naht wiederholt sich; der Export bleibt ein Einzelbild. | offen | offen | offen |
 | 5 · PNGs | Beide Dateien separat speichern und erneut öffnen. Namen, Größe, Ausrichtung und Inhalt mit einem asymmetrischen Prüfbild vergleichen. | offen | offen | offen |
 | Querprüfung · Wechsel und Last | Bei laufender Berechnung von A gleichnamiges B laden und Regler schnell ändern. Nur B wird angezeigt und exportiert. Status und Bedienung bleiben auf dem iPhone reaktionsfähig. | offen | offen | offen |
 | Abschluss · Material | Original und Normal manuell in Texture Lab laden. Am Prüfkörper Richtung und Stärke an einem bekannten Relief vergleichen; Height separat in 2D prüfen. | offen | PNG-Inhalt offen | visuelle Abnahme offen |
 
-Als Nächstes **TC-02 auf iPhone Safari** mit einem strukturierten Foto prüfen, bevor Normal beginnt. Für den Geräteabschluss Build-Kennung, Geräte-/Safari-Version, Nachweise und Grenzen nach [Testablauf](TEST_DEPLOY.md) festhalten. Freeze und Integration bleiben eigene Entscheidungen.
+Als Nächstes **TC-02 und TC-03 in Safari auf dem iPhone 16 Pro** mit einem strukturierten Foto im Build TC-03 prüfen. Für den Geräteabschluss Build-Kennung, Geräte-/Safari-Version, Nachweise und Grenzen nach [Testablauf](TEST_DEPLOY.md) festhalten. Freeze und Integration bleiben eigene Entscheidungen.
 
 ## Ausgeschlossen aus V1
 

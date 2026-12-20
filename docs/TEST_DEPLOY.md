@@ -4,10 +4,11 @@
 
 ## Texture Creator · privater iPhone-Test
 
-Die private Testadresse ist vom öffentlichen DevForge-Hub getrennt. Das Startdokument enthält eine Prüfliste. Die sieben Webdateien des Creators einschließlich Icon, Illustration und Worker wurden vor der Bereitstellung mit dem Produktstand abgeglichen. Der Name der bestehenden Testadresse enthält noch TC-01; für den Test die Kennung **TC-02** im Creator prüfen.
+Die private Testadresse ist vom öffentlichen DevForge-Hub getrennt. Das Startdokument enthält eine Prüfliste. Die sieben Webdateien des Creators einschließlich Icon, Illustration und Worker wurden vor der Bereitstellung mit dem Produktstand abgeglichen. Der Name der bestehenden Testadresse enthält noch TC-01; für den Test die Kennung **TC-03** im Creator prüfen.
 
 - **TC-01** · [`553b559`](https://github.com/DrHoschi/DevForge/commit/553b55958975edbcc4fa08732f303e8ae2884d3c) · privater Stand `d49f8a0` · Rückmeldung auf dem iPhone positiv, [Nachweisgrenzen](../tools/texture-creator/README.md).
-- **TC-02** · 20.12.2026 · [`f4f26e3`](https://github.com/DrHoschi/DevForge/commit/f4f26e3e99160031d1cdb580e413c49a778badb1) · privater Stand `2d2726d5320db60df1c00e1d2ed98488c866640c` · Version `appgver_5d1ca0eb234c8191bdf208cd7a536c02` erfolgreich bereitgestellt, [Gerätetest](../tools/texture-creator/README.md) ausstehend.
+- **TC-02** · 20.12.2026 · [`f4f26e3`](https://github.com/DrHoschi/DevForge/commit/f4f26e3e99160031d1cdb580e413c49a778badb1) · privater Stand `2d2726d5320db60df1c00e1d2ed98488c866640c` · Version `appgver_5d1ca0eb234c8191bdf208cd7a536c02` durch TC-03 abgelöst, eigener Gerätebefund offen.
+- **TC-03** · 20.12.2026 · [`37f684b`](https://github.com/DrHoschi/DevForge/commit/37f684b5ccdcd3f32a01a979533b399ea4d41467) · privater Stand `78ce843ca33fe40c137282c10c61b3355dc7a50c` · Version `appgver_03eeeada44808191a430157f492e2c2c` erfolgreich bereitgestellt. [Height und Normal auf dem iPhone prüfen](../tools/texture-creator/README.md).
 
 ## Wohin wird veröffentlicht?
 
