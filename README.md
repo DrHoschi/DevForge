@@ -4,7 +4,7 @@ DevForge ist die zentrale webbasierte Entwickler-Toolbox für unterschiedliche S
 
 [Projektstand](docs/PROJECT_STATUS.md) · [Roadmap](docs/ROADMAP.md) · [Werkzeuge und Prüfstand](docs/TOOL_CHECKLIST.md) · [Tests und Deployments](docs/TEST_DEPLOY.md)
 
-**Zur Durchsicht:** [Texture Creator – Gate 1](docs/TEXTURE_CREATOR_GATE_1.md). Der geplante Map Generator erzeugt Height und Normal. Texture Lab bleibt der 3D-Tester.
+**Auf `feature/texture-creator-v1`:** [Texture Creator · TC-01](tools/texture-creator/README.md) zum Auswählen oder Fotografieren und Prüfen des Originals. [Bedienstruktur und V1-Plan](docs/TEXTURE_CREATOR_GATE_1.md). Height, Normal und Export folgen später. Texture Lab bleibt der 3D-Tester.
 
 ## Tool Hub – Authority-Stand
 `DF-HUB-01 – PASS / 0 BLOCKER / FROZEN`
@@ -21,6 +21,7 @@ Der Hub wurde durch DF-05 außerhalb des eingefrorenen HUB-01-Blocks um `Control
 - Sprite Lab – `AVAILABLE`, Rolle `TECHNICAL ASSET`
 - Atlas Builder – `CONSOLIDATED / REDIRECT`
 - Asset Inspector – `AVAILABLE`, Rolle `TECHNICAL ASSET`
+- [Texture Creator](tools/texture-creator/README.md) – `AVAILABLE / TESTBUILD`, Rolle `MATERIAL / TEXTURE CREATION`
 - Texture Lab – `V1 TEXTURE TESTER / FROZEN WITH EVIDENCE LIMITATIONS`, Rolle `MATERIAL / TEXTURE REVIEW`
 - Parameter Playground – `PREPARED / NOT IMPLEMENTED`
 - Controlled Asset Handoff – DF-05, DF-06, DF-07 und DF-08 `FROZEN / PRODUCTIVE`; DF-09 als Testbuild vorhanden, Abnahme offen

@@ -1,11 +1,15 @@
 # DevForge – Projektstand
 
-Stand: 16.12.2026 · [DrHoschi/DevForge](https://github.com/DrHoschi/DevForge) · Standardbranch `main`
+Stand: 20.12.2026 · [DrHoschi/DevForge](https://github.com/DrHoschi/DevForge) · Standardbranch `main`
 
-**Aktiv: Texture Creator · Gate 1 – Planung und iPhone-Entwurf zur gemeinsamen Durchsicht.** Es gibt noch keinen Creator im Hub und keinen Gerätetest für den Creator. Der [Gate-1-Plan](TEXTURE_CREATOR_GATE_1.md) beschreibt den Vorschlag. Das Gate ist offen.
+**Aktiv: Texture Creator · TC-01 – Startseite und Bildimport auf `feature/texture-creator-v1`.** [Gate 1](TEXTURE_CREATOR_GATE_1.md) ist als Bedienentscheidung abgeschlossen. Block 1 ist als Testbuild vorhanden. Die Abnahme auf iPhone Safari ist offen.
 
-- Geprüfte Produktbasis: [`87d56d7c02c672bf9d008bc0c03ddc6b2f56d006`](https://github.com/DrHoschi/DevForge/commit/87d56d7c02c672bf9d008bc0c03ddc6b2f56d006).
-- Doku-Arbeitsbranch: `docs/texture-creator-gate-1` auf dieser Basis. Keine Änderungen an Produktcode, Workflows oder Zielprojekten.
+- [Produktcommit `553b55958975edbcc4fa08732f303e8ae2884d3c`](https://github.com/DrHoschi/DevForge/commit/553b55958975edbcc4fa08732f303e8ae2884d3c) · [Testbuild und Prüfablauf](../tools/texture-creator/README.md).
+- „Bild wählen“ und „Foto aufnehmen“ führen zur lokalen Originalansicht mit Dateiname, ausgerichteter Pixelgröße und Großansicht. Height, Normal und Export sind gesperrt.
+- [Automatisierter Test](../tests/texture_creator_source.py) in Chromium bestanden, Kameraeingabe per Datei simuliert. Echte Aufnahme, Safari und Verhalten unter Gerätelast sind offen. Kein Pages-Deploy, kein Freeze oder Merge.
+
+- Geprüfte Basis auf `main` (13 Hub-Einträge): [`87d56d7c02c672bf9d008bc0c03ddc6b2f56d006`](https://github.com/DrHoschi/DevForge/commit/87d56d7c02c672bf9d008bc0c03ddc6b2f56d006).
+- Ausgangspunkt des Feature-Branches: [Gate-1-Dokumentation `4547e4f`](https://github.com/DrHoschi/DevForge/commit/4547e4f417c218268e0ded07e06cfdd7149a71fd) auf dieser Basis.
 - [Roadmap](ROADMAP.md) · [Funktionen und Bedienwege je Werkzeug](TOOL_CHECKLIST.md) · [Tests und Auslieferung](TEST_DEPLOY.md).
 
 ## Texture Lab – Integration abgeglichen
@@ -22,7 +26,7 @@ Der Nutzer bestätigte auf iPhone Safari alle fünf Slots, Vorschau, Entfernen, 
 
 ## Hub und Werkzeuge
 
-[main.js](../main.js) enthält 13 Einträge: acht interne Werkzeuge, zwei externe Produkte, einen historischen Prototyp, einen Verweis auf Sprite Lab und einen Platzhalter. Texture Lab zählt zu den acht Werkzeugen. Die [Checkliste](TOOL_CHECKLIST.md) ordnet Bedienwege und Belege zu.
+[main.js](../main.js) enthält auf dem Feature-Branch 14 Einträge: neun interne Werkzeuge, zwei externe Produkte, einen historischen Prototyp, einen Verweis auf Sprite Lab und einen Platzhalter. Texture Creator ergänzt Texture Lab in Game Development, Film & Animation und All Tools. Die [Checkliste](TOOL_CHECKLIST.md) ordnet Bedienwege und Belege zu.
 
 - **Sprite Lab:** [Asset-Persistenz](ASSET_CONTRACT_PERSISTENCE_COMPLETION_EVIDENCE_FREEZE.md) (`d7101a582d3b8fa9ef9d7bc0cf3feeefb5f7cc31`) bleibt `PASS WITH DEVICE LIMITATION / FROZEN`. Vollständiger iPad-Durchlauf offen; die leere Anzeige des Dateifelds nach dem Laden ist als nicht blockierend dokumentiert. [Marker/Sockets](SPRITE_LAB_MARKER_SOCKETS_COMPLETION_EVIDENCE_FREEZE.md), [Verschieben](SPRITE_LAB_MARKER_SOCKETS_WORKSPACE_INTERACTION_COMPLETION_EVIDENCE_FREEZE.md) und [Undo/Redo](SPRITE_LAB_MARKER_SOCKETS_HISTORY_UNDO_REDO_COMPLETION_EVIDENCE_FREEZE.md) sind eigene abgeschlossene Blöcke.
 - **Animation Tester:** [DevForge Asset V1 lesen](ANIMATION_TESTER_DEVFORGE_ASSET_V1_INTAKE_COMPLETION_EVIDENCE_FREEZE.md) (`93a419b4f7ab2280a71300e9b851ded9b9b7f5f6`) ist eingefroren. Der iPhone-Test belegt die Übergabe aus Sprite Lab. Für den älteren Manifestpfad liegt in diesem Gate nur eine statische Prüfung vor.
@@ -43,4 +47,4 @@ DF-05 entscheidet über Manifest und Voraussetzungen, DF-06 über das Zielprofil
 
 ## Nächster zulässiger Schritt
 
-**Den ersten iPhone-Entwurf gemeinsam prüfen.** Die offenen Entscheidungen stehen im [Gate-1-Plan](TEXTURE_CREATOR_GATE_1.md). Rückmeldung dort festhalten und den Entwurf bei Bedarf überarbeiten. Erst nach Freigabe den ersten kleinen Implementierungsblock auf dann geprüfter Basis abgrenzen. Kein automatischer Start von Umsetzung, Deployment, Freeze oder Integration.
+**TC-01 in Safari auf dem iPhone 16 Pro prüfen.** Den Feature-Stand lokal im selben Netz bereitstellen und die Kennung prüfen. Nach [Prüfliste](../tools/texture-creator/README.md) Kamera, Ausrichtung, Abbruch, Dateiauswahl und Wechsel kontrollieren. Gerätebefund und SHA festhalten, Probleme im Quellenblock beheben. Danach über Height entscheiden. Die gemeinsame Pages-Adresse und `main` sind davon getrennt.

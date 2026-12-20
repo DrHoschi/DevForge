@@ -1,6 +1,6 @@
 # DevForge – Master Roadmap & Entwicklungsgrenzen
 
-Stand: 2026-12-16
+Stand: 2026-12-20
 
 ## 1. Vision
 DevForge ist eine projektübergreifende Produktions-, Prüf- und Übergabeplattform für Entwicklungsassets und ein Hub für eigenständige Entwicklungswerkzeuge. Neue Funktionen werden in kleinen überprüfbaren Blöcken aus realen Produktionsproblemen entwickelt.
@@ -10,8 +10,8 @@ DevForge ist eine projektübergreifende Produktions-, Prüf- und Übergabeplattf
 Die verbindliche Basis und der nächste zulässige Schritt stehen in [PROJECT_STATUS.md](PROJECT_STATUS.md). GitHub bleibt die maßgebliche Quelle. Die [Funktionscheckliste](TOOL_CHECKLIST.md) beschreibt die Bedienwege, die [Test- und Deploy-Übersicht](TEST_DEPLOY.md) die Nachweisgrenzen.
 
 1. **Texture Lab V1 – integriert.** Vorhandene Material-Maps gemeinsam in 3D beurteilen. [Freeze des erweiterten Testers](TEXTURE_LAB_MATERIAL_CONTROLS_SLOT_CLEANUP_ICON_VERIFICATION.md) mit Nachweisgrenzen.
-2. **Texture Creator – Gate 1.** [V1-Umfang, Bedienung und iPhone-Entwurf](TEXTURE_CREATOR_GATE_1.md) gemeinsam prüfen. Der Map Generator ist der erste Arbeitsbereich dieses eigenständigen Werkzeugs.
-3. **Nach Freigabe, blockweise:** lokale Quelle und Originalansicht → Height → Normal → Kachelprüfung und zwei PNGs. Übernahme von Base Color und Normal von Hand ins Texture Lab. Keine zweite 3D-Prüfung im Creator.
+2. **Texture Creator – Gate 1 abgeschlossen.** [Bedienung für den Map Generator](TEXTURE_CREATOR_GATE_1.md) verbindlich: Quelle → Height → Normal → Export. [TC-01](../tools/texture-creator/README.md) mit Bildauswahl, Fotoaufnahme und Originalansicht zuerst in iPhone Safari prüfen.
+3. **Danach blockweise:** Height → Normal mit Stärke, Detailgröße und Grünkanal-Umkehrung → Einzelbild, Vergleich und Kachelprüfung → zwei separate PNGs. Übernahme von Base Color und Normal von Hand ins Texture Lab. Keine zweite 3D-Prüfung im Creator.
 4. **Erst nach dem V1-Nachweis:** Roughness mit einstellbarem Grundwert, ausdrücklich gesetzte Metalness (Standard 0), angenäherte AO aus Height. Danach ggf. ZIP für ein Map-Set. Jeder Ausbau erhält einen eigenen Umfang.
 
 Detailliertere Bildkorrekturen, getrennte grobe und feine Reliefanteile, Masken, Zuschneiden, nahtloses Kacheln, Presets, Persistenz, Kanalpacking, Batch-Erzeugung, prozedurale oder KI-Verfahren und direkte Übergabe sind spätere Optionen. Ein Foto ist kein Messwert für Höhe, Rauheit oder Metallanteil.
@@ -43,7 +43,7 @@ DF-05 bleibt Eligibility-/Manifest-Autorität, DF-06 Target-Project-Profile-Auto
 Diese Einträge sind Statusabgleich, keine neue Autorisierung.
 
 ## 5. Hub / Industry aktueller Stand
-Der DevForge-Hub enthält auf der geprüften Basis 13 Registry-Einträge einschließlich Texture Lab. Industry enthält genau zwei eigenständige externe Produkte:
+Der DevForge-Hub enthält auf der geprüften `main`-Basis 13 Einträge einschließlich Texture Lab. Auf `feature/texture-creator-v1` kommt Texture Creator als 14. Eintrag hinzu. Industry enthält genau zwei eigenständige externe Produkte:
 
 - Virtual Baustellenplaner — `EXTERNAL PRODUCT` / `PLANNING / SITE WORKFLOW`
 - CyberMotion 3D Web Designer — `EXTERNAL PRODUCT` / `3D DESIGN / ENGINEERING`
